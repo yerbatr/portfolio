@@ -1,53 +1,53 @@
-﻿# Yerbatyr Nursultan — Portfolio
+# Yerbatyr Nursultan — Portfolio
 
-A responsive, accessible, multilingual portfolio project for KBTU Software Engineering TSIS #01.
+A responsive, accessible, multilingual personal developer portfolio.
 
-## Project status
+## Live site
 
-Stage 2 is complete: the React + Vite + TypeScript foundation, shared route shell, four-language navigation, and InfinityFree static-route fallback are in place. Page-specific portfolio content and the interactive home experience are scheduled for Stage 3.
+[https://yerbatyr.ct.ws](https://yerbatyr.ct.ws) · Hosted on InfinityFree with HTTPS.
 
-## Technology
+## Features
 
-- React 19 and TypeScript 7
-- Vite 8
+- One-page portfolio with sticky section navigation and active-section highlighting.
+- Responsive Home, About, Education, Experience, Skills, Projects, Achievements, Beyond Coding, and Contact sections.
+- English, Russian, Kazakh, and Simplified Chinese language options with saved preference.
+- Simulated terminal with an explicit command allowlist; it does not execute operating-system commands.
+- Letter Glitch and ASCII hero artwork, with reduced-motion support.
+- Copy Email action and safe external profile and repository links.
+
+## Technologies
+
+- React 19, TypeScript 7, and Vite 8
 - Tailwind CSS 4
-- React Router 8 using `BrowserRouter`
-- i18next and react-i18next
-- Lucide React
-- Vitest and Testing Library for automated checks
+- React Router 8 and i18next
+- Vitest and Testing Library
 
-The project requires Node.js `^22.12.0 || >=24.0.0` and npm.
+Requires Node.js `^22.12.0 || >=24.0.0` and npm.
 
 ## Local development
 
-```powershell
+```sh
 npm install
 npm run dev
 ```
 
-The development server prints the local address. The app uses clean route paths for `/`, `/about`, `/education`, `/experience`, `/skills`, `/projects`, `/achievements`, `/beyond-coding`, and `/contact`.
+## Checks and production build
 
-## Checks
-
-```powershell
+```sh
 npm test
 npm run typecheck
 npm run build
 npm run preview
 ```
 
-`npm run build` type-checks the project before producing the static site in `dist/`.
+`npm run build` runs TypeScript checking before generating the static site in `dist/`.
 
-## Languages
+## Static hosting
 
-English is the default. Russian, Kazakh, and Simplified Chinese are also available. The language selector saves the chosen locale in local storage.
+Upload the contents of `dist/` to the host's web root. `public/.htaccess` is copied into the build and configures Apache to serve existing assets directly and fall back to `index.html` for application paths.
 
-## InfinityFree preparation
+## Privacy
 
-Vite builds the site locally; InfinityFree does not build the source. Upload the **contents** of `dist/` to the hosting account's `htdocs` directory. The `public/.htaccess` file is copied into the build and lets Apache serve existing assets directly while falling back to `index.html` for BrowserRouter paths. Verify HTTPS, each deep route, assets, and language changes on the public host before reporting a launch.
+Portfolio content uses owner-supplied information and audited project details. Unverified achievements and private identifiers are omitted. The terminal is simulated, and the contact page does not claim to send messages.
 
-## Privacy and content
-
-Only user-supplied facts and verified project details belong in the public portfolio. Unverified achievements, private identifiers, GPA, private documents, phone numbers, and home address must not be published. The terminal is simulated and must never execute system commands. The contact page must not claim to send messages without a real service.
-
-See `AGENTS.md` for project-specific engineering rules and `docs/` for the implementation plan, testing record, and assignment documentation.
+See `docs/` for implementation notes, testing records, and third-party notices.

@@ -15,7 +15,7 @@
 - Exactly four languages: English (default), Russian, Kazakh, Simplified Chinese.
 - Routes: `/`, `/about`, `/education`, `/experience`, `/skills`, `/projects`, `/achievements`, `/beyond-coding`, `/contact`.
 - Do not invent personal information, projects, achievements, test results, AI exchanges, reviews, or deployment status.
-- Never execute OS commands from the simulated terminal; supported commands are `help`, `whoami`, `about`, `skills`, `projects`, `education`, `contact`, `clear`.
+- Never execute OS commands from the simulated terminal; supported commands are `help`, `whoami`, `about`, `skills`, `projects`, `education`, `contact`, `football`, `ynwa`, `clear`.
 - Do not add a non-functional contact form, credentials, private identifiers, or unnecessary dependencies.
 - Use PlantUML for UML; do not use Mermaid.
 - Respect `prefers-reduced-motion`, semantic HTML, visible focus, safe external links, and static InfinityFree hosting.
@@ -73,11 +73,11 @@
 
 **Interfaces:** `runTerminalCommand(command: string, locale: SupportedLocale): TerminalResult` returns translated output based only on verified profile data. `clear` returns an empty history; unknown commands return a translated hint.
 
-- [ ] Test each supported command in all four locales, unknown input, `clear`, and shell-looking strings; establish failing tests first.
-- [ ] Implement command dispatch using an explicit allowlist and real site data; never call process, shell, filesystem, or OS APIs.
-- [ ] Add accessible terminal input/output, mobile layout, and translated labels.
-- [ ] Add original hero-only Letter Glitch and restrained typing/reveal motion with a reduced-motion behavior test.
-- [ ] Verify keyboard operation and content visibility with reduced motion enabled.
+- [x] Test each supported command, unknown input, `clear`, and shell-looking strings; establish failing tests first.
+- [x] Implement command dispatch using an explicit allowlist and real site data; never call process, shell, filesystem, or OS APIs.
+- [x] Add accessible terminal input/output, mobile layout, and translated labels.
+- [x] Add original hero-only Letter Glitch and restrained typing/reveal motion with a reduced-motion behavior test.
+- [x] Verify keyboard command submission and tagline visibility with reduced motion enabled.
 
 ## Task 4: Implement content pages from verified data
 
@@ -85,13 +85,13 @@
 
 **Interfaces:** Page components read typed data modules and translation keys; project cards accept verified name, concise description, technology tags, and safe repository URLs.
 
-- [ ] Add tests for expected routes/content, project URL allowlist/safe target attributes, withheld unverified achievements, and no unsupported skill ratings.
-- [ ] Add only supplied identity, education, roles, skills, hobbies, contact links, and verified project facts.
-- [ ] Describe the room checker from inspected source; describe machine-learning coursework without claiming model performance; leave Campus Marketplace out until README/source discrepancy is resolved; do not invent GitLab project details.
-- [ ] Keep the four achievement candidates unpublished until exact names/stages/years are confirmed.
-- [ ] Implement responsive page layouts, meaningful headings, metadata, and translated content across all locales.
-- [ ] Implement Copy Email with success/failure feedback and a selectable address fallback; test clipboard success and rejection.
-- [ ] Check all routes for empty untranslated strings and correct document language/title.
+- [x] Add tests for expected routes/content, project URL allowlist/safe target attributes, withheld unverified achievements, and no unsupported skill ratings.
+- [x] Add only supplied identity, education, roles, skills, hobbies, contact links, and verified project facts.
+- [x] Audit candidate repositories; describe the room checker and GitLab coursework from inspected source, and hold repositories with privacy, security, scope, or contribution concerns.
+- [x] Keep unverified achievements unpublished.
+- [x] Implement responsive page layouts, meaningful headings, metadata, and translated content across all locales.
+- [x] Implement Copy Email with success/failure feedback and a selectable address fallback; test clipboard success and rejection.
+- [x] Check route titles, translation-key parity, and correct document language/title in the automated suite.
 
 ## Task 5: Create requirements, design, and UML documentation
 

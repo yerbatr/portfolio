@@ -43,14 +43,14 @@ Build a truthful, responsive, accessible, four-language developer portfolio for 
 - Build an original, lightweight Letter Glitch effect restricted to the home hero. Do not copy a third-party component; the linked ReactBits page is visual inspiration only.
 - Use CSS and small React components for restrained typing/reveal/hover motion, with a reduced-motion path.
 - A simulated terminal accepts only the listed command strings and derives answers from verified site data. It never invokes a shell or OS API.
-- Project content candidates from inspection: `room-availability-checker` has an inspectable React/TypeScript implementation with time overlap checks, 120-minute duration validation, blocked-room handling, and capacity/equipment filters; the `machine_learning` repository contains coursework and a final student-grade regression notebook. Avoid claiming performance results without rechecking them. The `web-dev-project` README says Campus Marketplace (Angular/Django), while its frontend source includes event-management pages; reconcile its scope before describing it. The GitLab URL resolves to a profile, but no project details were available through the scan.
+- Repository content must follow the later source audit in `docs/projects/repository-audit.md`. Stage 3 included two audited repositories and held projects whose privacy, security, scope, or contribution could not be established. Do not claim production deployment or pipeline success without separate evidence.
 - Exclude the listed achievements pending confirmation of exact names, years, and stages. Exclude identifiers found in public coursework artifacts. Link to repositories only after checking their public state and intended disclosure.
 
 ## Known content gaps
 
 - Completed subjects or selected learning portfolio, future study/career plans, and confirmed achievement details need user verification.
 - The Campus Marketplace repository description/source discrepancy needs reconciliation.
-- The GitLab profile has no verified project description in the inspected material.
+- Other GitLab profile repositories remain excluded unless their source and project scope are audited.
 - The assignment PDF requires a second-person manual review and six preserved meaningful AI exchanges; neither is to be fabricated. Record new AI interactions as they occur and leave reviewer evidence pending until an actual reviewer participates.
 
 ## Assignment context and delivery limits
