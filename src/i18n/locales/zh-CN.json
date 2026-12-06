@@ -42,7 +42,8 @@
     "runCommand": "运行命令",
     "enterCommand": "输入命令",
     "terminal": "交互式终端",
-    "period": "{{start}} – {{end}}"
+    "period": "{{start}} – {{end}}",
+    "copyEmailDone": "已复制"
   },
   "metadata": {
     "title": "{{pageTitle}} | Yerbatyr Nursultan",
@@ -54,14 +55,14 @@
   "home": {
     "eyebrow": "软件工程 · KBTU",
     "role": "KBTU 软件工程专业学生。",
-    "introduction": "我对软件开发、解决问题以及构建实用作品感兴趣。",
+    "introduction": "我的项目包括教室可用性查询应用、校园市场、PostgreSQL API 和学生成绩分析。",
     "location": "位于哈萨克斯坦",
     "terminalPrompt": "yerbatyr@portfolio:~$"
   },
   "about": {
-    "summary": "我在哈萨克斯坦英国技术大学学习 Computer Systems and Software，关注软件开发、问题解决和构建实用作品。",
-    "focusTitle": "目前关注",
-    "focus": "通过课程学习、个人练习和小型软件项目持续积累经验。"
+    "summary": "我在 KBTU 学习 Computer Systems and Software。学习之外，我目前教授数学与信息学，之前也做过学生指导工作。",
+    "focusTitle": "学习方式",
+    "focus": "我通过课程练习和个人项目，实践从编写代码到运行程序的各个步骤。"
   },
   "education": {
     "major": "计算机系统与软件",
@@ -95,6 +96,8 @@
   "projects": {
     "projectContext": "项目",
     "courseworkContext": "课程项目",
+    "academicContext": "学术项目",
+    "teamContext": "团队项目",
     "technologies": "技术",
     "repository": "查看仓库：{{name}}",
     "items": {
@@ -103,14 +106,20 @@
       },
       "blueGreenApi": {
         "description": "课程 API 项目，包含 FastAPI 健康与数据库时间端点、PostgreSQL 检查、Docker Compose，以及 GitLab CI 中的蓝绿部署步骤。"
+      },
+      "studentPerformance": {
+        "description": "一个 Jupyter 项目，使用 UCI Student Performance 数据集比较用于预测数学成绩的回归模型。"
+      },
+      "campusMarketplace": {
+        "description": "团队开发的校园市场应用，前端使用 Angular，并通过 Django REST API 浏览和管理信息。"
       }
     }
   },
   "achievements": {
-    "empty": "相关信息核实后再发布成就。"
+    "empty": "目前未列出竞赛成绩或奖项。"
   },
   "beyondCoding": {
-    "intro": "软件工程之外的兴趣与活动。",
+    "intro": "学习和工作之余，我喜欢旅行、画画、听音乐，也喜欢结识不同文化背景的人。",
     "interests": {
       "travel": "旅行与探索",
       "drawing": "绘画与创意",
@@ -120,7 +129,7 @@
     }
   },
   "contact": {
-    "intro": "欢迎通过以下方式联系我，交流专业或学习相关话题。",
+    "intro": "如需交流工作或学习相关话题，可以给我发邮件，或通过 GitHub、GitLab、LinkedIn 联系我。",
     "links": {
       "github": "GitHub",
       "gitlab": "GitLab",
@@ -132,9 +141,9 @@
     "help": "可用命令：help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
     "unknown": "无法识别该命令。输入 help 查看可用命令。",
     "whoami": "Yerbatyr Nursultan — KBTU 软件工程专业学生。",
-    "about": "我对软件开发、解决问题以及构建实用作品感兴趣。",
+    "about": "我在 KBTU 学习软件工程，教授数学与信息学。项目涉及 Web 开发、API、部署和数据分析。",
     "skills": "编程：Python、SQL、Bash、Java",
-    "projects": "Smart Campus Room Availability Checker；PostgreSQL API with blue-green deployment",
+    "projects": "Smart Campus Room Availability Checker；带蓝绿部署的 PostgreSQL API；Student Performance Prediction；Campus Marketplace",
     "education": "哈萨克斯坦英国技术大学 (KBTU) — Computer Systems and Software，2024–2028",
     "contact": "电子邮箱：erbatyrnursultan@gmail.com",
     "football": "编程之外，我关注 Liverpool FC。",
@@ -142,6 +151,21 @@
     "clear": "终端已清空。",
     "prompt": "yerbatyr@portfolio:~$",
     "output": "输出",
-    "commandHistory": "终端历史"
+    "commandHistory": "终端历史",
+    "initialHint": "输入 'help' 查看可用命令。",
+    "commandDescriptions": {
+      "help": "列出所有可用命令",
+      "whoami": "显示个人资料",
+      "about": "概述背景与兴趣",
+      "skills": "列出作品集技能",
+      "projects": "列出作品集项目",
+      "education": "显示教育信息",
+      "contact": "显示联系邮箱",
+      "football": "显示足球兴趣",
+      "ynwa": "显示 YNWA 短语",
+      "clear": "清空终端记录",
+      "repositories": "列出项目仓库链接",
+      "sections": "列出作品集版块"
+    }
   }
 }

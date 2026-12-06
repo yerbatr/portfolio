@@ -42,7 +42,8 @@
     "runCommand": "Run command",
     "enterCommand": "Enter a command",
     "terminal": "Interactive terminal",
-    "period": "{{start}} – {{end}}"
+    "period": "{{start}} – {{end}}",
+    "copyEmailDone": "Copied"
   },
   "metadata": {
     "title": "{{pageTitle}} | Yerbatyr Nursultan",
@@ -54,14 +55,14 @@
   "home": {
     "eyebrow": "Software Engineering · KBTU",
     "role": "Software Engineering student at KBTU.",
-    "introduction": "Interested in software development, problem-solving, and building things that work.",
+    "introduction": "My projects include a room-availability app, a campus marketplace, a PostgreSQL API, and a student-performance analysis.",
     "location": "Based in Kazakhstan",
     "terminalPrompt": "yerbatyr@portfolio:~$"
   },
   "about": {
-    "summary": "I am a Software Engineering student at Kazakh-British Technical University, interested in software development, problem-solving, and building things that work.",
-    "focusTitle": "Current focus",
-    "focus": "Learning through coursework, personal practice, and building small software projects."
+    "summary": "I study Computer Systems and Software at KBTU. Alongside my studies, I teach mathematics and informatics and previously worked as a curator.",
+    "focusTitle": "How I learn",
+    "focus": "I use coursework and personal projects to practice each step, from writing code to running it."
   },
   "education": {
     "major": "Computer Systems and Software",
@@ -95,6 +96,8 @@
   "projects": {
     "projectContext": "Project",
     "courseworkContext": "Coursework project",
+    "academicContext": "Academic project",
+    "teamContext": "Team project",
     "technologies": "Technologies",
     "repository": "View repository: {{name}}",
     "items": {
@@ -103,14 +106,20 @@
       },
       "blueGreenApi": {
         "description": "A coursework API project with FastAPI health and database-time endpoints, PostgreSQL checks, Docker Compose, and a GitLab CI pipeline for blue-green deployment steps."
+      },
+      "studentPerformance": {
+        "description": "A Jupyter project using the UCI Student Performance dataset to compare regression models for math grades."
+      },
+      "campusMarketplace": {
+        "description": "A team-built campus marketplace with an Angular frontend and a Django REST API for browsing and managing listings."
       }
     }
   },
   "achievements": {
-    "empty": "No achievement entries are published until details are verified."
+    "empty": "No competition results or awards are listed."
   },
   "beyondCoding": {
-    "intro": "Interests and activities outside software engineering.",
+    "intro": "Outside work and study, I spend time travelling, drawing, listening to music, and meeting people from other cultures.",
     "interests": {
       "travel": "Travel & Exploration",
       "drawing": "Drawing & Creativity",
@@ -120,7 +129,7 @@
     }
   },
   "contact": {
-    "intro": "For professional or study-related conversations, you can reach me here.",
+    "intro": "For work or study conversations, email me or find me on GitHub, GitLab, or LinkedIn.",
     "links": {
       "github": "GitHub",
       "gitlab": "GitLab",
@@ -132,9 +141,9 @@
     "help": "Available commands: help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
     "unknown": "Command not recognized. Type help to see available commands.",
     "whoami": "Yerbatyr Nursultan — Software Engineering student at KBTU.",
-    "about": "Interested in software development, problem-solving, and building things that work.",
+    "about": "Software Engineering student at KBTU. I teach mathematics and informatics and build projects in web development, APIs, deployment, and data analysis.",
     "skills": "Programming: Python, SQL, Bash, Java",
-    "projects": "Smart Campus Room Availability Checker; PostgreSQL API with blue-green deployment",
+    "projects": "Smart Campus Room Availability Checker; PostgreSQL API with blue-green deployment; Student Performance Prediction; Campus Marketplace",
     "education": "Kazakh-British Technical University (KBTU) — Computer Systems and Software, 2024–2028",
     "contact": "Email: erbatyrnursultan@gmail.com",
     "football": "Outside coding, I follow Liverpool FC.",
@@ -142,6 +151,21 @@
     "clear": "Terminal cleared.",
     "prompt": "yerbatyr@portfolio:~$",
     "output": "Output",
-    "commandHistory": "Terminal history"
+    "commandHistory": "Terminal history",
+    "initialHint": "Type 'help' to see available commands.",
+    "commandDescriptions": {
+      "help": "List available commands",
+      "whoami": "Show profile identity",
+      "about": "Summarize background and interests",
+      "skills": "List portfolio skills",
+      "projects": "List portfolio projects",
+      "education": "Show education details",
+      "contact": "Show contact email",
+      "football": "Show football interests",
+      "ynwa": "Show the YNWA phrase",
+      "clear": "Clear terminal history",
+      "repositories": "List project repository links",
+      "sections": "List portfolio sections"
+    }
   }
 }

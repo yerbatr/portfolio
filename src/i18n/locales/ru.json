@@ -42,7 +42,8 @@
     "runCommand": "Выполнить команду",
     "enterCommand": "Введите команду",
     "terminal": "Интерактивный терминал",
-    "period": "{{start}} – {{end}}"
+    "period": "{{start}} – {{end}}",
+    "copyEmailDone": "Скопировано"
   },
   "metadata": {
     "title": "{{pageTitle}} | Ербатыр Нурсултан",
@@ -54,14 +55,14 @@
   "home": {
     "eyebrow": "Разработка ПО · KBTU",
     "role": "Студент направления Software Engineering в KBTU.",
-    "introduction": "Интересуюсь разработкой программного обеспечения, решением задач и созданием работающих продуктов.",
+    "introduction": "Среди моих проектов — приложение для проверки доступности аудиторий, университетский маркетплейс, PostgreSQL API и анализ успеваемости студентов.",
     "location": "Казахстан",
     "terminalPrompt": "yerbatyr@portfolio:~$"
   },
   "about": {
-    "summary": "Я учусь на направлении Computer Systems and Software в Казахско-Британском техническом университете. Интересуюсь разработкой ПО, решением задач и созданием работающих продуктов.",
-    "focusTitle": "Сейчас",
-    "focus": "Учусь на курсах, практикуюсь самостоятельно и создаю небольшие программные проекты."
+    "summary": "В KBTU я изучаю Computer Systems and Software. Параллельно преподаю математику и информатику; раньше работал куратором.",
+    "focusTitle": "Как я учусь",
+    "focus": "Закрепляю материал в учебных заданиях и личных проектах — от написания кода до запуска программы."
   },
   "education": {
     "major": "Компьютерные системы и программное обеспечение",
@@ -95,6 +96,8 @@
   "projects": {
     "projectContext": "Проект",
     "courseworkContext": "Учебный проект",
+    "academicContext": "Академический проект",
+    "teamContext": "Командный проект",
     "technologies": "Технологии",
     "repository": "Открыть репозиторий: {{name}}",
     "items": {
@@ -103,14 +106,20 @@
       },
       "blueGreenApi": {
         "description": "Учебный API-проект с проверками доступности FastAPI и времени базы данных, проверками PostgreSQL, Docker Compose и этапами blue-green-развёртывания в GitLab CI."
+      },
+      "studentPerformance": {
+        "description": "Проект в Jupyter: на наборе данных UCI Student Performance сравниваются регрессионные модели для прогнозирования оценок по математике."
+      },
+      "campusMarketplace": {
+        "description": "Командное приложение для университетской площадки объявлений: Angular-интерфейс и API на Django REST Framework для просмотра и управления объявлениями."
       }
     }
   },
   "achievements": {
-    "empty": "Раздел достижений будет заполнен после проверки сведений."
+    "empty": "Результаты соревнований и награды здесь не указаны."
   },
   "beyondCoding": {
-    "intro": "Интересы и занятия за пределами разработки.",
+    "intro": "Вне учёбы и работы люблю путешествовать, рисовать, слушать музыку и знакомиться с людьми из других культур.",
     "interests": {
       "travel": "Путешествия и открытия",
       "drawing": "Рисование и творчество",
@@ -120,7 +129,7 @@
     }
   },
   "contact": {
-    "intro": "Связаться со мной по профессиональным вопросам или учёбе можно здесь.",
+    "intro": "По рабочим или учебным вопросам напишите мне на почту или найдите меня в GitHub, GitLab или LinkedIn.",
     "links": {
       "github": "GitHub",
       "gitlab": "GitLab",
@@ -132,9 +141,9 @@
     "help": "Команды: help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
     "unknown": "Команда не распознана. Введите help, чтобы посмотреть список команд.",
     "whoami": "Ербатыр Нурсултан — студент направления Software Engineering в KBTU.",
-    "about": "Интересуюсь разработкой программного обеспечения, решением задач и созданием работающих продуктов.",
+    "about": "Студент направления Software Engineering в KBTU. Преподаю математику и информатику; в проектах работаю с веб-разработкой, API, развёртыванием и анализом данных.",
     "skills": "Программирование: Python, SQL, Bash, Java",
-    "projects": "Smart Campus Room Availability Checker; PostgreSQL API with blue-green deployment",
+    "projects": "Smart Campus Room Availability Checker; PostgreSQL API с blue-green-развёртыванием; Student Performance Prediction; Campus Marketplace",
     "education": "Казахско-Британский технический университет (KBTU) — Computer Systems and Software, 2024–2028",
     "contact": "Электронная почта: erbatyrnursultan@gmail.com",
     "football": "Вне разработки я слежу за Liverpool FC.",
@@ -142,6 +151,21 @@
     "clear": "Терминал очищен.",
     "prompt": "yerbatyr@portfolio:~$",
     "output": "Результат",
-    "commandHistory": "История терминала"
+    "commandHistory": "История терминала",
+    "initialHint": "Введите 'help', чтобы увидеть список команд.",
+    "commandDescriptions": {
+      "help": "Показать доступные команды",
+      "whoami": "Показать сведения о профиле",
+      "about": "Кратко о биографии и интересах",
+      "skills": "Показать навыки портфолио",
+      "projects": "Показать проекты портфолио",
+      "education": "Показать сведения об образовании",
+      "contact": "Показать адрес электронной почты",
+      "football": "Показать интерес к футболу",
+      "ynwa": "Показать фразу YNWA",
+      "clear": "Очистить историю терминала",
+      "repositories": "Показать ссылки на репозитории проектов",
+      "sections": "Показать разделы портфолио"
+    }
   }
 }
