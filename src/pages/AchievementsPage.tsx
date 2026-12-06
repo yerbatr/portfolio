@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { PageHeading } from './PageHeading';
-import { contentCardClass } from './pageStyles';
 
 export function AchievementsPage() {
   const { t } = useTranslation();
@@ -8,7 +7,9 @@ export function AchievementsPage() {
   return (
     <section className="space-y-8">
       <PageHeading titleKey="page.achievementsTitle" />
-      <p className={`${contentCardClass} leading-7 text-neutral-400`}>{t('achievements.empty')}</p>
+      <div className="flex items-center gap-4 border-l border-neutral-700 py-3 pl-5">
+        <span className="text-neutral-400">{t('achievements.empty')}</span>
+      </div>
     </section>
   );
 }
