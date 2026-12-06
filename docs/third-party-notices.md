@@ -31,3 +31,10 @@ The upstream component is licensed under MIT + Commons Clause. The full upstream
 - Full notice: `src/assets/fonts/OFL-JetBrains-Mono.txt`.
 
 Inter and JetBrains Mono use self-hosted files with `font-display: swap`. Simplified Chinese uses the system CJK font fallback, so no full CJK font is bundled.
+
+## Simple Icons
+
+- Technology marks: locally hosted SVG files from Simple Icons.
+- Source: https://github.com/simple-icons/simple-icons
+- License: CC0 1.0 Universal. The trademarks remain the property of their respective owners.
+- Runtime: SVGs are served from `public/tech-icons`; there are no runtime CDN requests.
