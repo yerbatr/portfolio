@@ -23,11 +23,20 @@ const sections = [
 export function PortfolioPage() {
   return (
     <div>
-      {sections.map(([id, content]) => (
+      {sections.slice(0, 1).map(([id, content]) => (
         <section key={id} id={id} className="portfolio-section border-b border-neutral-800 last:border-b-0">
           {content}
         </section>
       ))}
+      <div className="ambient-portfolio-content">
+        <AmbientAsciiBackground />
+        {sections.slice(1).map(([id, content]) => (
+          <section key={id} id={id} className="portfolio-section border-b border-neutral-800 last:border-b-0">
+            {content}
+          </section>
+        ))}
+      </div>
     </div>
   );
 }
+import { AmbientAsciiBackground } from '../components/AmbientAsciiBackground';

@@ -15,20 +15,20 @@ export function LetterGlitch() {
       <ReactBitsLetterGlitch
         key={reducedMotion ? 'reduced' : 'animated'}
         className="h-full w-full"
-        glitchColors={['#f5faff', '#7dd3fc', '#c4b5fd', '#a3a3a3']}
+        glitchColors={['#f5faff', '#7dd3fc', '#a3a3a3']}
         baseColor="#d4d4d4"
         fontFamily="'JetBrains Mono', ui-monospace, monospace"
         fontSize={15}
         spacing={0.72}
-        density={0.32}
-        baseOpacity={0.14}
-        glitchAmount={0.34}
-        speed={0.6}
+        density={0.48}
+        baseOpacity={0.12}
+        glitchAmount={0.55}
+        speed={0.72}
         smooth
         interactive={!reducedMotion}
-        cursorRadius={165}
+        cursorRadius={205}
         clickEffect="tear"
-        flow={0.12}
+        flow={0.2}
         edgeFade={0.08}
         centerFade={0.3}
         intro={!reducedMotion}

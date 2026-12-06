@@ -14,7 +14,7 @@ export function Footer() {
         </div>
         <a
           href="#top"
-          className="inline-flex w-fit items-center gap-2 rounded px-2 py-2 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-200"
+          className="inline-flex w-fit items-center gap-2 rounded px-2 py-2 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           {t('common.backToTop')}
           <ArrowUp aria-hidden="true" size={15} />

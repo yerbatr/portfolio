@@ -7,7 +7,7 @@ export function PageHeading({ titleKey }: { titleKey: PageTitleKey }) {
   const { t } = useTranslation();
   return (
     <h2 className="flex items-baseline gap-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-      <AsciiAccent variant="section" />
+      <AsciiAccent />
       <span>{t(titleKey)}</span>
     </h2>
   );
