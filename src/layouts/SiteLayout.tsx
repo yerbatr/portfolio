@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
+import { SectionNavigation } from '../components/SectionNavigation';
 
 export function SiteLayout() {
   const { i18n, t } = useTranslation();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     document.documentElement.lang = i18n.resolvedLanguage ?? 'en';
@@ -20,7 +22,8 @@ export function SiteLayout() {
         {t('common.skipToContent')}
       </a>
       <Navbar />
-      <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      {pathname === '/' && <SectionNavigation />}
+      <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-8">
         <Outlet />
       </main>
       <Footer />

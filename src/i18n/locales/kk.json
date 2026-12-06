@@ -11,7 +11,7 @@
     "contact": "Байланыс"
   },
   "page": {
-    "homeTitle": "Мен істі нәтижеге жеткіземін.",
+    "homeTitle": "Ербатыр Нұрсұлтан",
     "aboutTitle": "Мен туралы",
     "educationTitle": "Білім",
     "experienceTitle": "Тәжірибе",
@@ -21,23 +21,127 @@
     "beyondCodingTitle": "Кодтан тыс",
     "contactTitle": "Байланыс",
     "notFoundTitle": "Бет табылмады",
-    "stageNote": "Бұл бөлімнің мазмұны келесі кезеңде қосылады."
+    "stageNote": ""
   },
   "common": {
     "language": "Тіл",
-    "homeLink": "Yerbatyr Nursultan — басты бет",
-    "skipToContent": "Негізгі мазмұнға өту",
+    "homeLink": "Ербатыр Нұрсұлтан — басты бет",
+    "skipToContent": "Мазмұнға өту",
     "openMenu": "Мәзірді ашу",
     "closeMenu": "Мәзірді жабу",
     "primaryNavigation": "Негізгі навигация",
-    "backToTop": "Жоғарыға оралу"
+    "backToTop": "Жоғарыға өту",
+    "viewProjects": "Жобаларды көру",
+    "contact": "Байланыс",
+    "viewRepository": "Репозиторийді ашу: {{name}}",
+    "email": "Электрондық пошта",
+    "universityEmail": "Университет поштасы",
+    "copyEmail": "Поштаны көшіру",
+    "copied": "Пошта көшірілді.",
+    "copyFailed": "Поштаны көшіру мүмкін болмады. Оны қолмен белгілеңіз.",
+    "runCommand": "Команданы орындау",
+    "enterCommand": "Команданы енгізіңіз",
+    "terminal": "Интерактивті терминал",
+    "period": "{{start}} – {{end}}"
   },
   "metadata": {
-    "title": "{{pageTitle}} | Yerbatyr Nursultan",
-    "description": "Yerbatyr Nursultan — KBTU-дың Software Engineering студенті. Мен істі нәтижеге жеткіземін."
+    "title": "{{pageTitle}} | Ербатыр Нұрсұлтан",
+    "description": "Ербатыр Нұрсұлтан — KBTU Software Engineering студенті."
   },
   "footer": {
-    "copyright": "© {{year}} Yerbatyr Nursultan",
-    "signature": "Built with code, coffee & a little bit of football. YNWA."
+    "copyright": "© {{year}} Ербатыр Нұрсұлтан"
+  },
+  "home": {
+    "eyebrow": "Бағдарламалық инженерия · KBTU",
+    "role": "KBTU Software Engineering студенті.",
+    "introduction": "Бағдарламалық жасақтамаға, мәселелерді шешуге және жұмыс істейтін дүниелер жасауға қызығамын.",
+    "location": "Қазақстанда тұрады",
+    "terminalPrompt": "yerbatyr@portfolio:~$"
+  },
+  "about": {
+    "summary": "Мен Қазақ-Британ техникалық университетінде Computer Systems and Software мамандығында оқимын. Бағдарламалық жасақтамаға, мәселелерді шешуге және жұмыс істейтін дүниелер жасауға қызығамын.",
+    "focusTitle": "Қазіргі бағытым",
+    "focus": "Пәндер, жеке тәжірибе және шағын бағдарламалық жобалар арқылы үйреніп жүрмін."
+  },
+  "education": {
+    "major": "Компьютерлік жүйелер және бағдарламалық қамтамасыз ету",
+    "period": "2024–2028",
+    "school": "Атырау қаласындағы «Зияткер» мамандандырылған мектеп-лицейі",
+    "verification": "Оқылған пәндер мен болашақ оқу жоспарлары тексерілгеннен кейін қосылады."
+  },
+  "experience": {
+    "items": {
+      "teacher": {
+        "position": "Математика және информатика мұғалімі",
+        "period": "2026 жылғы қыркүйек – қазірге дейін"
+      },
+      "curator": {
+        "position": "Куратор",
+        "period": "2025 жылғы ақпан – мамыр"
+      }
+    }
+  },
+  "skills": {
+    "groups": {
+      "programming": "Бағдарламалау",
+      "backend": "Backend",
+      "devops": "DevOps",
+      "infrastructure": "Инфрақұрылым",
+      "networking": "Желілер",
+      "data": "Деректер және ML",
+      "tools": "Құралдар"
+    }
+  },
+  "projects": {
+    "projectContext": "Жоба",
+    "courseworkContext": "Оқу жобасы",
+    "technologies": "Технологиялар",
+    "repository": "Репозиторийді ашу: {{name}}",
+    "items": {
+      "roomChecker": {
+        "description": "Таңдалған уақыт аралығында ойдан құрастырылған аудитория кестелері бойынша қолжетімділікті тексеретін веб-қосымша; қабаттасуды, жабық аудиторияларды, орын саны мен жабдық сүзгілерін ескереді."
+      },
+      "blueGreenApi": {
+        "description": "FastAPI қолжетімділігі мен дерекқор уақытына арналған endpoint-тері, PostgreSQL тексерістері, Docker Compose және GitLab CI ішіндегі blue-green орналастыру қадамдары бар оқу API жобасы."
+      }
+    }
+  },
+  "achievements": {
+    "empty": "Жетістіктер туралы мәліметтер тексерілгеннен кейін жарияланады."
+  },
+  "beyondCoding": {
+    "intro": "Бағдарламалаудан тыс қызығушылықтар мен істер.",
+    "interests": {
+      "travel": "Саяхат және жаңалық ашу",
+      "drawing": "Сурет және шығармашылық",
+      "music": "Музыка",
+      "cultures": "Адамдар мен мәдениеттер",
+      "liverpool": "Liverpool FC"
+    }
+  },
+  "contact": {
+    "intro": "Кәсіби немесе оқу тақырыбында байланысу үшін мына арналарды пайдалануға болады.",
+    "links": {
+      "github": "GitHub",
+      "gitlab": "GitLab",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "terminal": {
+    "windowTitle": "portfolio — терминал",
+    "help": "Командалар: help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
+    "unknown": "Команда табылмады. Қолжетімді командаларды көру үшін help деп жазыңыз.",
+    "whoami": "Ербатыр Нұрсұлтан — KBTU Software Engineering студенті.",
+    "about": "Бағдарламалық жасақтамаға, мәселелерді шешуге және жұмыс істейтін дүниелер жасауға қызығамын.",
+    "skills": "Бағдарламалау: Python, SQL, Bash, Java",
+    "projects": "Smart Campus Room Availability Checker; PostgreSQL API with blue-green deployment",
+    "education": "Қазақ-Британ техникалық университеті (KBTU) — Computer Systems and Software, 2024–2028",
+    "contact": "Электрондық пошта: erbatyrnursultan@gmail.com",
+    "football": "Бағдарламалаудан тыс Liverpool FC командасын бақылаймын.",
+    "ynwa": "Сен ешқашан жалғыз болмайсың.",
+    "clear": "Терминал тазартылды.",
+    "prompt": "yerbatyr@portfolio:~$",
+    "output": "Нәтиже",
+    "commandHistory": "Терминал тарихы"
   }
 }

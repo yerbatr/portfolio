@@ -7,37 +7,141 @@
     "skills": "技能",
     "projects": "项目",
     "achievements": "成就",
-    "beyondCoding": "编程之外",
+    "beyondCoding": "代码之外",
     "contact": "联系"
   },
   "page": {
-    "homeTitle": "说到做到。",
+    "homeTitle": "Yerbatyr Nursultan",
     "aboutTitle": "关于",
     "educationTitle": "教育",
     "experienceTitle": "经历",
     "skillsTitle": "技能",
     "projectsTitle": "项目",
     "achievementsTitle": "成就",
-    "beyondCodingTitle": "编程之外",
+    "beyondCodingTitle": "代码之外",
     "contactTitle": "联系",
     "notFoundTitle": "未找到页面",
-    "stageNote": "此部分内容将在下一阶段添加。"
+    "stageNote": ""
   },
   "common": {
     "language": "语言",
     "homeLink": "Yerbatyr Nursultan — 首页",
-    "skipToContent": "跳到主要内容",
+    "skipToContent": "跳转到正文",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单",
     "primaryNavigation": "主导航",
-    "backToTop": "返回顶部"
+    "backToTop": "返回顶部",
+    "viewProjects": "查看项目",
+    "contact": "联系",
+    "viewRepository": "查看仓库：{{name}}",
+    "email": "电子邮箱",
+    "universityEmail": "学校邮箱",
+    "copyEmail": "复制邮箱",
+    "copied": "邮箱已复制。",
+    "copyFailed": "无法复制邮箱，请手动选择。",
+    "runCommand": "运行命令",
+    "enterCommand": "输入命令",
+    "terminal": "交互式终端",
+    "period": "{{start}} – {{end}}"
   },
   "metadata": {
     "title": "{{pageTitle}} | Yerbatyr Nursultan",
-    "description": "Yerbatyr Nursultan，KBTU 软件工程专业学生。说到做到。"
+    "description": "Yerbatyr Nursultan 是 KBTU 软件工程专业学生。"
   },
   "footer": {
-    "copyright": "© {{year}} Yerbatyr Nursultan",
-    "signature": "Built with code, coffee & a little bit of football. YNWA."
+    "copyright": "© {{year}} Yerbatyr Nursultan"
+  },
+  "home": {
+    "eyebrow": "软件工程 · KBTU",
+    "role": "KBTU 软件工程专业学生。",
+    "introduction": "我对软件开发、解决问题以及构建实用作品感兴趣。",
+    "location": "位于哈萨克斯坦",
+    "terminalPrompt": "yerbatyr@portfolio:~$"
+  },
+  "about": {
+    "summary": "我在哈萨克斯坦英国技术大学学习 Computer Systems and Software，关注软件开发、问题解决和构建实用作品。",
+    "focusTitle": "目前关注",
+    "focus": "通过课程学习、个人练习和小型软件项目持续积累经验。"
+  },
+  "education": {
+    "major": "计算机系统与软件",
+    "period": "2024–2028",
+    "school": "阿特劳 Ziyatker 专门学校-中学",
+    "verification": "已完成课程和未来学习计划将在核实后补充。"
+  },
+  "experience": {
+    "items": {
+      "teacher": {
+        "position": "数学与信息学教师",
+        "period": "2026年9月至今"
+      },
+      "curator": {
+        "position": "导师",
+        "period": "2025年2月至5月"
+      }
+    }
+  },
+  "skills": {
+    "groups": {
+      "programming": "编程",
+      "backend": "后端",
+      "devops": "DevOps",
+      "infrastructure": "基础设施",
+      "networking": "网络",
+      "data": "数据与机器学习",
+      "tools": "工具"
+    }
+  },
+  "projects": {
+    "projectContext": "项目",
+    "courseworkContext": "课程项目",
+    "technologies": "技术",
+    "repository": "查看仓库：{{name}}",
+    "items": {
+      "roomChecker": {
+        "description": "用于根据虚构的教室时间表检查所选时段内可用情况的 Web 应用，支持时段冲突、不可用教室以及容量和设备筛选。"
+      },
+      "blueGreenApi": {
+        "description": "课程 API 项目，包含 FastAPI 健康与数据库时间端点、PostgreSQL 检查、Docker Compose，以及 GitLab CI 中的蓝绿部署步骤。"
+      }
+    }
+  },
+  "achievements": {
+    "empty": "相关信息核实后再发布成就。"
+  },
+  "beyondCoding": {
+    "intro": "软件工程之外的兴趣与活动。",
+    "interests": {
+      "travel": "旅行与探索",
+      "drawing": "绘画与创意",
+      "music": "音乐",
+      "cultures": "人和文化",
+      "liverpool": "Liverpool FC"
+    }
+  },
+  "contact": {
+    "intro": "欢迎通过以下方式联系我，交流专业或学习相关话题。",
+    "links": {
+      "github": "GitHub",
+      "gitlab": "GitLab",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "terminal": {
+    "windowTitle": "portfolio — 终端",
+    "help": "可用命令：help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
+    "unknown": "无法识别该命令。输入 help 查看可用命令。",
+    "whoami": "Yerbatyr Nursultan — KBTU 软件工程专业学生。",
+    "about": "我对软件开发、解决问题以及构建实用作品感兴趣。",
+    "skills": "编程：Python、SQL、Bash、Java",
+    "projects": "Smart Campus Room Availability Checker；PostgreSQL API with blue-green deployment",
+    "education": "哈萨克斯坦英国技术大学 (KBTU) — Computer Systems and Software，2024–2028",
+    "contact": "电子邮箱：erbatyrnursultan@gmail.com",
+    "football": "编程之外，我关注 Liverpool FC。",
+    "ynwa": "你永远不会独行。",
+    "clear": "终端已清空。",
+    "prompt": "yerbatyr@portfolio:~$",
+    "output": "输出",
+    "commandHistory": "终端历史"
   }
 }

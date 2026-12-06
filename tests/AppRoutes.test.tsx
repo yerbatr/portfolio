@@ -1,12 +1,14 @@
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { AppRoutes } from '../src/App';
 import { MemoryRouter } from 'react-router';
 import i18n from '../src/i18n';
 
 const routeCases = [
-  ['/', 'I make it happen.'],
+  ['/', 'Yerbatyr Nursultan'],
   ['/about', 'About'],
   ['/education', 'Education'],
   ['/experience', 'Experience'],
@@ -18,7 +20,10 @@ const routeCases = [
 ] as const;
 
 describe('portfolio route shell', () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
   beforeEach(async () => {
     localStorage.clear();
     await i18n.changeLanguage('en');
@@ -46,7 +51,7 @@ describe('portfolio route shell', () => {
     await waitFor(() => expect(document.title).toBe('Education | Yerbatyr Nursultan'));
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
       'content',
-      'Yerbatyr Nursultan — Software Engineering student at KBTU. I make it happen.',
+      'Yerbatyr Nursultan — Software Engineering student at KBTU.',
     );
   });
 
@@ -58,6 +63,45 @@ describe('portfolio route shell', () => {
     );
 
     expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  });
+
+  it('keys the route-entry surface by pathname during navigation', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/about']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    const aboutEntry = document.querySelector('[data-route-entry]');
+
+    expect(aboutEntry).toHaveAttribute('data-route-path', '/about');
+    await user.click(screen.getByRole('link', { name: 'Projects' }));
+    const projectEntry = await screen.findByRole('heading', { level: 1, name: 'Projects' }).then(() => document.querySelector('[data-route-entry]'));
+
+    expect(projectEntry).toHaveAttribute('data-route-path', '/projects');
+    expect(projectEntry).not.toBe(aboutEntry);
+  });
+
+  it('disables route movement for reduced motion', () => {
+    const media = {
+      matches: true,
+      media: '(prefers-reduced-motion: reduce)',
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+    } as unknown as MediaQueryList;
+    vi.stubGlobal('matchMedia', vi.fn(() => media));
+    render(
+      <MemoryRouter initialEntries={['/about']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    expect(document.querySelector('[data-route-entry]')).toHaveAttribute('data-motion', 'reduced');
+    const styles = readFileSync(resolve(process.cwd(), 'src/styles.css'), 'utf8');
+    expect(styles).toContain('.route-entry[data-motion="reduced"]');
+    expect(styles).toMatch(/\.route-entry\[data-motion="reduced"\]\s*\{[^}]*animation:\s*none/);
   });
 
   it('changes the page language and persists the selection', async () => {
@@ -78,7 +122,7 @@ describe('portfolio route shell', () => {
     await waitFor(() =>
       expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
         'content',
-        'Yerbatyr Nursultan — студент Software Engineering в KBTU. Я довожу дела до результата.',
+        'Ербатыр Нурсултан — студент направления Software Engineering в KBTU.',
       ),
     );
   });

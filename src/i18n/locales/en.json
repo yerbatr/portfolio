@@ -11,7 +11,7 @@
     "contact": "Contact"
   },
   "page": {
-    "homeTitle": "I make it happen.",
+    "homeTitle": "Yerbatyr Nursultan",
     "aboutTitle": "About",
     "educationTitle": "Education",
     "experienceTitle": "Experience",
@@ -21,7 +21,7 @@
     "beyondCodingTitle": "Beyond Coding",
     "contactTitle": "Contact",
     "notFoundTitle": "Page not found",
-    "stageNote": "Content for this section will be added in the next stage."
+    "stageNote": ""
   },
   "common": {
     "language": "Language",
@@ -30,14 +30,118 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "primaryNavigation": "Primary navigation",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "viewProjects": "View projects",
+    "contact": "Contact",
+    "viewRepository": "View repository: {{name}}",
+    "email": "Email",
+    "universityEmail": "University email",
+    "copyEmail": "Copy email",
+    "copied": "Email copied.",
+    "copyFailed": "Email could not be copied. Please select it manually.",
+    "runCommand": "Run command",
+    "enterCommand": "Enter a command",
+    "terminal": "Interactive terminal",
+    "period": "{{start}} – {{end}}"
   },
   "metadata": {
     "title": "{{pageTitle}} | Yerbatyr Nursultan",
-    "description": "Yerbatyr Nursultan — Software Engineering student at KBTU. I make it happen."
+    "description": "Yerbatyr Nursultan — Software Engineering student at KBTU."
   },
   "footer": {
-    "copyright": "© {{year}} Yerbatyr Nursultan",
-    "signature": "Built with code, coffee & a little bit of football. YNWA."
+    "copyright": "© {{year}} Yerbatyr Nursultan"
+  },
+  "home": {
+    "eyebrow": "Software Engineering · KBTU",
+    "role": "Software Engineering student at KBTU.",
+    "introduction": "Interested in software development, problem-solving, and building things that work.",
+    "location": "Based in Kazakhstan",
+    "terminalPrompt": "yerbatyr@portfolio:~$"
+  },
+  "about": {
+    "summary": "I am a Software Engineering student at Kazakh-British Technical University, interested in software development, problem-solving, and building things that work.",
+    "focusTitle": "Current focus",
+    "focus": "Learning through coursework, personal practice, and building small software projects."
+  },
+  "education": {
+    "major": "Computer Systems and Software",
+    "period": "2024–2028",
+    "school": "Ziyatker Specialized School-Lyceum, Atyrau",
+    "verification": "Completed subjects and future study plans require verification before they are listed."
+  },
+  "experience": {
+    "items": {
+      "teacher": {
+        "position": "Mathematics and Informatics Teacher",
+        "period": "September 2026 – Present"
+      },
+      "curator": {
+        "position": "Curator",
+        "period": "February 2025 – May 2025"
+      }
+    }
+  },
+  "skills": {
+    "groups": {
+      "programming": "Programming",
+      "backend": "Backend",
+      "devops": "DevOps",
+      "infrastructure": "Infrastructure",
+      "networking": "Networking",
+      "data": "Data & ML",
+      "tools": "Tools"
+    }
+  },
+  "projects": {
+    "projectContext": "Project",
+    "courseworkContext": "Coursework project",
+    "technologies": "Technologies",
+    "repository": "View repository: {{name}}",
+    "items": {
+      "roomChecker": {
+        "description": "A web app for checking room availability across a selected time range using fictional room schedules, with overlap handling, blocked rooms, and capacity and equipment filters."
+      },
+      "blueGreenApi": {
+        "description": "A coursework API project with FastAPI health and database-time endpoints, PostgreSQL checks, Docker Compose, and a GitLab CI pipeline for blue-green deployment steps."
+      }
+    }
+  },
+  "achievements": {
+    "empty": "No achievement entries are published until details are verified."
+  },
+  "beyondCoding": {
+    "intro": "Interests and activities outside software engineering.",
+    "interests": {
+      "travel": "Travel & Exploration",
+      "drawing": "Drawing & Creativity",
+      "music": "Music",
+      "cultures": "People & Cultures",
+      "liverpool": "Liverpool FC"
+    }
+  },
+  "contact": {
+    "intro": "For professional or study-related conversations, you can reach me here.",
+    "links": {
+      "github": "GitHub",
+      "gitlab": "GitLab",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "terminal": {
+    "windowTitle": "portfolio — terminal",
+    "help": "Available commands: help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
+    "unknown": "Command not recognized. Type help to see available commands.",
+    "whoami": "Yerbatyr Nursultan — Software Engineering student at KBTU.",
+    "about": "Interested in software development, problem-solving, and building things that work.",
+    "skills": "Programming: Python, SQL, Bash, Java",
+    "projects": "Smart Campus Room Availability Checker; PostgreSQL API with blue-green deployment",
+    "education": "Kazakh-British Technical University (KBTU) — Computer Systems and Software, 2024–2028",
+    "contact": "Email: erbatyrnursultan@gmail.com",
+    "football": "Outside coding, I follow Liverpool FC.",
+    "ynwa": "You'll Never Walk Alone.",
+    "clear": "Terminal cleared.",
+    "prompt": "yerbatyr@portfolio:~$",
+    "output": "Output",
+    "commandHistory": "Terminal history"
   }
 }

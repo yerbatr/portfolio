@@ -7,37 +7,141 @@
     "skills": "Навыки",
     "projects": "Проекты",
     "achievements": "Достижения",
-    "beyondCoding": "За пределами кода",
+    "beyondCoding": "Вне кода",
     "contact": "Контакты"
   },
   "page": {
-    "homeTitle": "Я довожу дела до результата.",
+    "homeTitle": "Ербатыр Нурсултан",
     "aboutTitle": "Обо мне",
     "educationTitle": "Образование",
     "experienceTitle": "Опыт",
     "skillsTitle": "Навыки",
     "projectsTitle": "Проекты",
     "achievementsTitle": "Достижения",
-    "beyondCodingTitle": "За пределами кода",
+    "beyondCodingTitle": "Вне кода",
     "contactTitle": "Контакты",
     "notFoundTitle": "Страница не найдена",
-    "stageNote": "Материалы этого раздела будут добавлены на следующем этапе."
+    "stageNote": ""
   },
   "common": {
     "language": "Язык",
-    "homeLink": "Yerbatyr Nursultan — главная",
+    "homeLink": "Ербатыр Нурсултан — главная",
     "skipToContent": "Перейти к содержимому",
     "openMenu": "Открыть меню",
     "closeMenu": "Закрыть меню",
     "primaryNavigation": "Основная навигация",
-    "backToTop": "Наверх"
+    "backToTop": "Наверх",
+    "viewProjects": "Смотреть проекты",
+    "contact": "Контакты",
+    "viewRepository": "Открыть репозиторий: {{name}}",
+    "email": "Электронная почта",
+    "universityEmail": "Университетская почта",
+    "copyEmail": "Копировать адрес",
+    "copied": "Адрес скопирован.",
+    "copyFailed": "Не удалось скопировать адрес. Вы можете выделить его вручную.",
+    "runCommand": "Выполнить команду",
+    "enterCommand": "Введите команду",
+    "terminal": "Интерактивный терминал",
+    "period": "{{start}} – {{end}}"
   },
   "metadata": {
-    "title": "{{pageTitle}} | Yerbatyr Nursultan",
-    "description": "Yerbatyr Nursultan — студент Software Engineering в KBTU. Я довожу дела до результата."
+    "title": "{{pageTitle}} | Ербатыр Нурсултан",
+    "description": "Ербатыр Нурсултан — студент направления Software Engineering в KBTU."
   },
   "footer": {
-    "copyright": "© {{year}} Yerbatyr Nursultan",
-    "signature": "Built with code, coffee & a little bit of football. YNWA."
+    "copyright": "© {{year}} Ербатыр Нурсултан"
+  },
+  "home": {
+    "eyebrow": "Разработка ПО · KBTU",
+    "role": "Студент направления Software Engineering в KBTU.",
+    "introduction": "Интересуюсь разработкой программного обеспечения, решением задач и созданием работающих продуктов.",
+    "location": "Казахстан",
+    "terminalPrompt": "yerbatyr@portfolio:~$"
+  },
+  "about": {
+    "summary": "Я учусь на направлении Computer Systems and Software в Казахско-Британском техническом университете. Интересуюсь разработкой ПО, решением задач и созданием работающих продуктов.",
+    "focusTitle": "Сейчас",
+    "focus": "Учусь на курсах, практикуюсь самостоятельно и создаю небольшие программные проекты."
+  },
+  "education": {
+    "major": "Компьютерные системы и программное обеспечение",
+    "period": "2024–2028",
+    "school": "Специализированная школа-лицей «Зияткер», Атырау",
+    "verification": "Изученные дисциплины и планы дальнейшего обучения будут добавлены после проверки."
+  },
+  "experience": {
+    "items": {
+      "teacher": {
+        "position": "Преподаватель математики и информатики",
+        "period": "Сентябрь 2026 – настоящее время"
+      },
+      "curator": {
+        "position": "Куратор",
+        "period": "Февраль 2025 – май 2025"
+      }
+    }
+  },
+  "skills": {
+    "groups": {
+      "programming": "Программирование",
+      "backend": "Backend",
+      "devops": "DevOps",
+      "infrastructure": "Инфраструктура",
+      "networking": "Сети",
+      "data": "Данные и ML",
+      "tools": "Инструменты"
+    }
+  },
+  "projects": {
+    "projectContext": "Проект",
+    "courseworkContext": "Учебный проект",
+    "technologies": "Технологии",
+    "repository": "Открыть репозиторий: {{name}}",
+    "items": {
+      "roomChecker": {
+        "description": "Веб-приложение для проверки доступности аудиторий по вымышленным расписаниям на выбранный период; учитывает пересечения, недоступные аудитории и фильтры по вместимости и оборудованию."
+      },
+      "blueGreenApi": {
+        "description": "Учебный API-проект с проверками доступности FastAPI и времени базы данных, проверками PostgreSQL, Docker Compose и этапами blue-green-развёртывания в GitLab CI."
+      }
+    }
+  },
+  "achievements": {
+    "empty": "Раздел достижений будет заполнен после проверки сведений."
+  },
+  "beyondCoding": {
+    "intro": "Интересы и занятия за пределами разработки.",
+    "interests": {
+      "travel": "Путешествия и открытия",
+      "drawing": "Рисование и творчество",
+      "music": "Музыка",
+      "cultures": "Люди и культуры",
+      "liverpool": "Liverpool FC"
+    }
+  },
+  "contact": {
+    "intro": "Связаться со мной по профессиональным вопросам или учёбе можно здесь.",
+    "links": {
+      "github": "GitHub",
+      "gitlab": "GitLab",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "terminal": {
+    "windowTitle": "portfolio — терминал",
+    "help": "Команды: help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
+    "unknown": "Команда не распознана. Введите help, чтобы посмотреть список команд.",
+    "whoami": "Ербатыр Нурсултан — студент направления Software Engineering в KBTU.",
+    "about": "Интересуюсь разработкой программного обеспечения, решением задач и созданием работающих продуктов.",
+    "skills": "Программирование: Python, SQL, Bash, Java",
+    "projects": "Smart Campus Room Availability Checker; PostgreSQL API with blue-green deployment",
+    "education": "Казахско-Британский технический университет (KBTU) — Computer Systems and Software, 2024–2028",
+    "contact": "Электронная почта: erbatyrnursultan@gmail.com",
+    "football": "Вне разработки я слежу за Liverpool FC.",
+    "ynwa": "Ты никогда не будешь один.",
+    "clear": "Терминал очищен.",
+    "prompt": "yerbatyr@portfolio:~$",
+    "output": "Результат",
+    "commandHistory": "История терминала"
   }
 }
