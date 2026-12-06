@@ -1,0 +1,43 @@
+{
+  "navigation": {
+    "home": "Главная",
+    "about": "Обо мне",
+    "education": "Образование",
+    "experience": "Опыт",
+    "skills": "Навыки",
+    "projects": "Проекты",
+    "achievements": "Достижения",
+    "beyondCoding": "За пределами кода",
+    "contact": "Контакты"
+  },
+  "page": {
+    "homeTitle": "Я довожу дела до результата.",
+    "aboutTitle": "Обо мне",
+    "educationTitle": "Образование",
+    "experienceTitle": "Опыт",
+    "skillsTitle": "Навыки",
+    "projectsTitle": "Проекты",
+    "achievementsTitle": "Достижения",
+    "beyondCodingTitle": "За пределами кода",
+    "contactTitle": "Контакты",
+    "notFoundTitle": "Страница не найдена",
+    "stageNote": "Материалы этого раздела будут добавлены на следующем этапе."
+  },
+  "common": {
+    "language": "Язык",
+    "homeLink": "Yerbatyr Nursultan — главная",
+    "skipToContent": "Перейти к содержимому",
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню",
+    "primaryNavigation": "Основная навигация",
+    "backToTop": "Наверх"
+  },
+  "metadata": {
+    "title": "{{pageTitle}} | Yerbatyr Nursultan",
+    "description": "Yerbatyr Nursultan — студент Software Engineering в KBTU. Я довожу дела до результата."
+  },
+  "footer": {
+    "copyright": "© {{year}} Yerbatyr Nursultan",
+    "signature": "Built with code, coffee & a little bit of football. YNWA."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "education": "Education",
+    "experience": "Experience",
+    "skills": "Skills",
+    "projects": "Projects",
+    "achievements": "Achievements",
+    "beyondCoding": "Beyond Coding",
+    "contact": "Contact"
+  },
+  "page": {
+    "homeTitle": "I make it happen.",
+    "aboutTitle": "About",
+    "educationTitle": "Education",
+    "experienceTitle": "Experience",
+    "skillsTitle": "Skills",
+    "projectsTitle": "Projects",
+    "achievementsTitle": "Achievements",
+    "beyondCodingTitle": "Beyond Coding",
+    "contactTitle": "Contact",
+    "notFoundTitle": "Page not found",
+    "stageNote": "Content for this section will be added in the next stage."
+  },
+  "common": {
+    "language": "Language",
+    "homeLink": "Yerbatyr Nursultan — home",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryNavigation": "Primary navigation",
+    "backToTop": "Back to top"
+  },
+  "metadata": {
+    "title": "{{pageTitle}} | Yerbatyr Nursultan",
+    "description": "Yerbatyr Nursultan — Software Engineering student at KBTU. I make it happen."
+  },
+  "footer": {
+    "copyright": "© {{year}} Yerbatyr Nursultan",
+    "signature": "Built with code, coffee & a little bit of football. YNWA."
+  }
+}

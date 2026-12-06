@@ -1,0 +1,43 @@
+{
+  "navigation": {
+    "home": "Басты бет",
+    "about": "Мен туралы",
+    "education": "Білім",
+    "experience": "Тәжірибе",
+    "skills": "Дағдылар",
+    "projects": "Жобалар",
+    "achievements": "Жетістіктер",
+    "beyondCoding": "Кодтан тыс",
+    "contact": "Байланыс"
+  },
+  "page": {
+    "homeTitle": "Мен істі нәтижеге жеткіземін.",
+    "aboutTitle": "Мен туралы",
+    "educationTitle": "Білім",
+    "experienceTitle": "Тәжірибе",
+    "skillsTitle": "Дағдылар",
+    "projectsTitle": "Жобалар",
+    "achievementsTitle": "Жетістіктер",
+    "beyondCodingTitle": "Кодтан тыс",
+    "contactTitle": "Байланыс",
+    "notFoundTitle": "Бет табылмады",
+    "stageNote": "Бұл бөлімнің мазмұны келесі кезеңде қосылады."
+  },
+  "common": {
+    "language": "Тіл",
+    "homeLink": "Yerbatyr Nursultan — басты бет",
+    "skipToContent": "Негізгі мазмұнға өту",
+    "openMenu": "Мәзірді ашу",
+    "closeMenu": "Мәзірді жабу",
+    "primaryNavigation": "Негізгі навигация",
+    "backToTop": "Жоғарыға оралу"
+  },
+  "metadata": {
+    "title": "{{pageTitle}} | Yerbatyr Nursultan",
+    "description": "Yerbatyr Nursultan — KBTU-дың Software Engineering студенті. Мен істі нәтижеге жеткіземін."
+  },
+  "footer": {
+    "copyright": "© {{year}} Yerbatyr Nursultan",
+    "signature": "Built with code, coffee & a little bit of football. YNWA."
+  }
+}

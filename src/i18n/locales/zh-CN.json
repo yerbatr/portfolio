@@ -1,0 +1,43 @@
+{
+  "navigation": {
+    "home": "首页",
+    "about": "关于",
+    "education": "教育",
+    "experience": "经历",
+    "skills": "技能",
+    "projects": "项目",
+    "achievements": "成就",
+    "beyondCoding": "编程之外",
+    "contact": "联系"
+  },
+  "page": {
+    "homeTitle": "说到做到。",
+    "aboutTitle": "关于",
+    "educationTitle": "教育",
+    "experienceTitle": "经历",
+    "skillsTitle": "技能",
+    "projectsTitle": "项目",
+    "achievementsTitle": "成就",
+    "beyondCodingTitle": "编程之外",
+    "contactTitle": "联系",
+    "notFoundTitle": "未找到页面",
+    "stageNote": "此部分内容将在下一阶段添加。"
+  },
+  "common": {
+    "language": "语言",
+    "homeLink": "Yerbatyr Nursultan — 首页",
+    "skipToContent": "跳到主要内容",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "primaryNavigation": "主导航",
+    "backToTop": "返回顶部"
+  },
+  "metadata": {
+    "title": "{{pageTitle}} | Yerbatyr Nursultan",
+    "description": "Yerbatyr Nursultan，KBTU 软件工程专业学生。说到做到。"
+  },
+  "footer": {
+    "copyright": "© {{year}} Yerbatyr Nursultan",
+    "signature": "Built with code, coffee & a little bit of football. YNWA."
+  }
+}
