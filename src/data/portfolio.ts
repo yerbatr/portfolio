@@ -47,22 +47,6 @@ export const portfolioData = {
       technologies: ['FastAPI', 'PostgreSQL', 'Docker Compose', 'GitLab CI/CD'],
       repository: 'https://gitlab.com/yerbatr/devops-assignments/-/tree/main/assignment-3',
     },
-    {
-      id: 'student-performance-prediction',
-      name: 'Student Performance Prediction',
-      descriptionKey: 'projects.items.studentPerformance.description',
-      contextKey: 'projects.academicContext',
-      technologies: ['Python', 'Jupyter', 'Pandas', 'NumPy', 'Scikit-learn'],
-      repository: 'https://github.com/yerbatr/machine_learning',
-    },
-    {
-      id: 'campus-marketplace',
-      name: 'Campus Marketplace',
-      descriptionKey: 'projects.items.campusMarketplace.description',
-      contextKey: 'projects.teamContext',
-      technologies: ['Angular', 'TypeScript', 'Django', 'Python'],
-      repository: 'https://github.com/yerbatr/web-dev-project',
-    },
   ],
   contactLinks: [
     { labelKey: 'contact.links.github', href: 'https://github.com/yerbatr' },

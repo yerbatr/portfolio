@@ -1,0 +1,19 @@
+@startuml
+actor Visitor
+participant "LanguageSwitcher" as Switcher
+participant "i18next" as I18n
+database "Browser localStorage" as Storage
+participant "React UI" as UI
+participant "SiteLayout" as Layout
+
+Visitor -> Switcher : select supported locale
+Switcher -> I18n : changeLanguage(locale)
+I18n --> Switcher : language changed
+Switcher -> Storage : setItem("portfolio-language", locale)
+I18n -> UI : notify translated components
+UI -> Layout : render/update
+Layout -> Layout : set document.documentElement.lang
+note over Storage
+  Stores only the selected locale code.
+end note
+@enduml

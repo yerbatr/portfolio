@@ -1,0 +1,32 @@
+@startuml
+skinparam componentStyle rectangle
+actor Visitor
+component "React entry\nmain.tsx" as Entry
+component "BrowserRouter\nApp.tsx" as Router
+component "SiteLayout" as Layout
+component "PortfolioPage\n9 section components" as Portfolio
+component "SectionNavigation" as SectionNav
+component "LanguageSwitcher" as Switcher
+component "InteractiveTerminal" as Terminal
+component "CopyEmailButton" as CopyEmail
+component "Portfolio data\nportfolio.ts / siteCopy.ts" as Data
+component "i18next resources\nen / ru / kk / zh-CN" as I18n
+component "Static assets + .htaccess" as Static
+
+Visitor --> Entry
+Entry --> Router
+Router --> Layout
+Layout --> SectionNav
+Layout --> Switcher
+Layout --> Portfolio
+Portfolio --> Terminal
+Portfolio --> CopyEmail
+Portfolio --> Data
+SectionNav --> I18n
+Switcher --> I18n
+Layout --> I18n
+Terminal --> I18n
+Terminal --> Data
+CopyEmail --> I18n
+Router --> Static : deployed build
+@enduml

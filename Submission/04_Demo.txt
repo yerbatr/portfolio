@@ -1,0 +1,27 @@
+TSIS #01 - Demo and Deployment Record
+
+Public URL: https://yerbatyr.ct.ws/
+Hosting: InfinityFree
+Deployment: Owner reports successful upload and public-site access. No deployment date or release commit ID was supplied.
+HTTPS: Owner confirms the public HTTPS website opens.
+
+Verified observations reported by the owner:
+- Home and section-hash URLs open.
+- Projects and Contact sections render.
+- Russian, Kazakh, and Simplified Chinese screenshots show translated navigation and content.
+- Owner-supplied screenshots show the public site at iPhone 16 emulation, 393 x 852 px.
+- Reviewer Garifolla Mukhammed confirmed a mobile visual review PASS for Home, Skills, Projects, and Contact. No separate date for that review was supplied.
+
+The mobile screenshots show centered/readable Home content; Skills cards stacked within card boundaries; project content wrapping within cards; stacked Contact cards with readable email/social links and visible footer; and no obvious horizontal overflow. The screenshots were supplied in the conversation and are not claimed as repository files.
+
+Portfolio features:
+- One-page scrolling layout with sticky tab navigation and section hashes.
+- Interactive simulated terminal with an allowlisted command set.
+- Mouse-reactive Letter Glitch in the Hero and ambient ASCII background outside Hero.
+- Profile, education, experience, skills, projects, achievements, Beyond Coding, and contact sections.
+- English, Russian, Kazakh, and Simplified Chinese language options.
+- Copy Email action and external social/repository links.
+
+Remaining live-host checks: exhaustive direct-hash refresh, all asset paths, all four hosted locales (English was not included in the supplied locale screenshots), every external destination, terminal behavior on the host, multiple device/browser combinations, screen-reader behavior, and a complete accessibility review.
+
+No hosting credentials are included.

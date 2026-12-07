@@ -2,9 +2,9 @@
 
 A responsive, accessible, multilingual personal developer portfolio.
 
-## Live site
+## Deployment
 
-[https://yerbatyr.ct.ws](https://yerbatyr.ct.ws) · Hosted on InfinityFree with HTTPS.
+The owner reports the site is deployed at [https://yerbatyr.ct.ws/](https://yerbatyr.ct.ws/) and HTTPS opens. Supplied evidence covers selected section hashes, Projects/Contact, Russian/Kazakh/Chinese screenshots, and a limited mobile visual review. Exhaustive hash-refresh, asset, external-link, browser/device, and accessibility checks are not claimed. `npm run build` creates the static release in `dist/`.
 
 ## Features
 
@@ -12,7 +12,7 @@ A responsive, accessible, multilingual personal developer portfolio.
 - Responsive Home, About, Education, Experience, Skills, Projects, Achievements, Beyond Coding, and Contact sections.
 - English, Russian, Kazakh, and Simplified Chinese language options with saved preference.
 - Simulated terminal with an explicit command allowlist; it does not execute operating-system commands.
-- Letter Glitch and ASCII hero artwork, with reduced-motion support.
+- Letter Glitch hero background and ambient ASCII characters behind the remaining sections, with reduced-motion support.
 - Copy Email action and safe external profile and repository links.
 
 ## Technologies

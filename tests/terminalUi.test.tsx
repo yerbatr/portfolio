@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -76,10 +76,11 @@ describe('interactive terminal', () => {
     renderHome();
     await submitCommand('skills');
 
-    expect(await screen.findByText(/Programming: Python, SQL, Bash, Java/)).toBeVisible();
+    const history = screen.getByRole('log', { name: 'Terminal history' });
+    expect(await within(history).findByText(/Programming: Python, SQL, Bash, Java/)).toBeVisible();
     await submitCommand('projects');
-    expect(screen.getByText(/Smart Campus Room Availability Checker/)).toBeVisible();
-    expect(screen.getByText(/PostgreSQL API with blue-green deployment/)).toBeVisible();
+    expect(history).toHaveTextContent('Smart Campus Room Availability Checker');
+    expect(history).toHaveTextContent('PostgreSQL API with blue-green deployment');
   });
 
   it('submits a command with Enter', async () => {
@@ -88,7 +89,7 @@ describe('interactive terminal', () => {
     const input = screen.getByRole('textbox', { name: 'Enter a command' });
     await user.type(input, 'whoami{Enter}');
 
-    expect(await screen.findByText(/Yerbatyr Nursultan — Software Engineering student at KBTU/)).toBeVisible();
+    expect(await within(screen.getByRole('log', { name: 'Terminal history' })).findByText(/Yerbatyr Nursultan/)).toBeVisible();
   });
 
   it('handles football and ynwa in every supported locale', async () => {

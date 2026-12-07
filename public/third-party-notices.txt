@@ -1,0 +1,21 @@
+﻿Third-party notices for Yerbatyr Nursultan's personal developer portfolio
+
+React Bits LetterGlitch-TS-TW component
+- License: MIT + Commons Clause
+- Full notice: /licenses/letter-glitch-license.md
+- Upstream: https://github.com/DavidHDev/react-bits
+
+Inter font
+- License: SIL Open Font License 1.1
+- Full notice: /licenses/inter-OFL.txt
+- Upstream: https://github.com/rsms/inter
+
+JetBrains Mono font
+- License: SIL Open Font License 1.1
+- Full notice: /licenses/jetbrains-mono-OFL.txt
+- Upstream: https://github.com/JetBrains/JetBrainsMono
+
+Simple Icons SVG marks
+- License: CC0 1.0 Universal
+- Upstream: https://github.com/simple-icons/simple-icons
+- Product and company names and marks remain the property of their respective owners.

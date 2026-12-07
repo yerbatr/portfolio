@@ -11,7 +11,7 @@
     "contact": "Contact"
   },
   "page": {
-    "homeTitle": "Yerbatyr Nursultan",
+    "homeTitle": "Home",
     "aboutTitle": "About",
     "educationTitle": "Education",
     "experienceTitle": "Experience",
@@ -55,7 +55,7 @@
   "home": {
     "eyebrow": "Software Engineering · KBTU",
     "role": "Software Engineering student at KBTU.",
-    "introduction": "My projects include a room-availability app, a campus marketplace, a PostgreSQL API, and a student-performance analysis.",
+    "introduction": "My projects include a room-availability app and a PostgreSQL API.",
     "location": "Based in Kazakhstan",
     "terminalPrompt": "yerbatyr@portfolio:~$"
   },
@@ -106,12 +106,6 @@
       },
       "blueGreenApi": {
         "description": "A coursework API project with FastAPI health and database-time endpoints, PostgreSQL checks, Docker Compose, and a GitLab CI pipeline for blue-green deployment steps."
-      },
-      "studentPerformance": {
-        "description": "A Jupyter project using the UCI Student Performance dataset to compare regression models for math grades."
-      },
-      "campusMarketplace": {
-        "description": "A team-built campus marketplace with an Angular frontend and a Django REST API for browsing and managing listings."
       }
     }
   },
@@ -141,9 +135,9 @@
     "help": "Available commands: help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
     "unknown": "Command not recognized. Type help to see available commands.",
     "whoami": "Yerbatyr Nursultan — Software Engineering student at KBTU.",
-    "about": "Software Engineering student at KBTU. I teach mathematics and informatics and build projects in web development, APIs, deployment, and data analysis.",
+    "about": "Software Engineering student at KBTU. I teach mathematics and informatics and build web and API projects.",
     "skills": "Programming: Python, SQL, Bash, Java",
-    "projects": "Smart Campus Room Availability Checker; PostgreSQL API with blue-green deployment; Student Performance Prediction; Campus Marketplace",
+    "projects": "Smart Campus Room Availability Checker; PostgreSQL API with blue-green deployment",
     "education": "Kazakh-British Technical University (KBTU) — Computer Systems and Software, 2024–2028",
     "contact": "Email: erbatyrnursultan@gmail.com",
     "football": "Outside coding, I follow Liverpool FC.",

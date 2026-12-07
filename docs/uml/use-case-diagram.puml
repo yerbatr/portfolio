@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+actor Visitor
+rectangle "Yerbatyr Portfolio" {
+  usecase "Browse portfolio sections" as Browse
+  usecase "Navigate by section hash" as Navigate
+  usecase "Choose language" as Language
+  usecase "Run simulated terminal command" as Terminal
+  usecase "Copy contact email" as Copy
+  usecase "Open project or social link" as External
+  usecase "Use reduced-motion preference" as Motion
+}
+Visitor --> Browse
+Visitor --> Navigate
+Visitor --> Language
+Visitor --> Terminal
+Visitor --> Copy
+Visitor --> External
+Visitor --> Motion
+note right of Terminal
+  Only predefined portfolio commands
+  are resolved. No OS shell is invoked.
+end note
+@enduml

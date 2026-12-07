@@ -1,7 +1,7 @@
 const iconFiles: Record<string, string> = {
   Python: 'python', Java: 'openjdk', FastAPI: 'fastapi', PostgreSQL: 'postgresql',
   Linux: 'linux', Docker: 'docker', 'Docker Compose': 'docker', Git: 'git', GitHub: 'github',
-  GitLab: 'gitlab', 'GitLab CI/CD': 'gitlab', LinkedIn: 'linkedin', Ansible: 'ansible', Nomad: 'nomad',
+  GitLab: 'gitlab', 'GitLab CI/CD': 'gitlab', Ansible: 'ansible', Nomad: 'nomad',
   Consul: 'consul', Vault: 'vault', Traefik: 'traefikproxy', Nginx: 'nginx',
   Pandas: 'pandas', NumPy: 'numpy', 'Scikit-learn': 'scikitlearn', Jupyter: 'jupyter',
   React: 'react', TypeScript: 'typescript', Vite: 'vite', 'Tailwind CSS': 'tailwindcss', Vitest: 'vitest',

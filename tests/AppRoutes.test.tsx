@@ -3,83 +3,85 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { MemoryRouter, useLocation } from 'react-router';
 import { AppRoutes } from '../src/App';
-import { MemoryRouter } from 'react-router';
 import i18n from '../src/i18n';
 
-const routeCases = [
-  ['/', 'Yerbatyr Nursultan'],
-  ['/about', 'About'],
-  ['/education', 'Education'],
-  ['/experience', 'Experience'],
-  ['/skills', 'Skills'],
-  ['/projects', 'Projects'],
-  ['/achievements', 'Achievements'],
-  ['/beyond-coding', 'Beyond Coding'],
-  ['/contact', 'Contact'],
+const sectionPaths = [
+  ['/about', 'about', 'About'],
+  ['/education', 'education', 'Education'],
+  ['/experience', 'experience', 'Experience'],
+  ['/skills', 'skills', 'Skills'],
+  ['/projects', 'projects', 'Projects'],
+  ['/achievements', 'achievements', 'Achievements'],
+  ['/beyond-coding', 'beyond-coding', 'Beyond Coding'],
+  ['/contact', 'contact', 'Contact'],
 ] as const;
 
-describe('portfolio route shell', () => {
+function RouterLocation() {
+  const location = useLocation();
+  return <output data-testid="router-location">{`${location.pathname}${location.hash}`}</output>;
+}
+
+function renderApp(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <RouterLocation />
+      <AppRoutes />
+    </MemoryRouter>,
+  );
+}
+
+describe('one-page portfolio navigation', () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
+    window.history.replaceState({}, '', '/');
   });
+
   beforeEach(async () => {
     localStorage.clear();
     await i18n.changeLanguage('en');
     document.documentElement.lang = 'en';
   });
 
-  it.each(routeCases)('renders the translated page title at %s', (path, title) => {
-    window.history.replaceState({}, '', path);
-    render(
-      <MemoryRouter initialEntries={[path]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+  it('renders the home section at /', () => {
+    renderApp('/');
 
-    expect(screen.getByRole('heading', { level: 1, name: title })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'Yerbatyr Nursultan' })).toBeVisible();
+    expect(document.getElementById('home')).toBeInTheDocument();
   });
 
-  it('sets the browser page title and description for the active route', async () => {
-    render(
-      <MemoryRouter initialEntries={['/education']}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+  it.each(sectionPaths)('redirects %s to the %s section in the one-page portfolio', async (path, sectionId, title) => {
+    renderApp(path);
 
-    await waitFor(() => expect(document.title).toBe('Education | Yerbatyr Nursultan'));
+    expect(await screen.findByTestId('router-location')).toHaveTextContent(`/#${sectionId}`);
+    expect(within(document.getElementById(sectionId) as HTMLElement).getByRole('heading', { level: 2, name: title })).toBeVisible();
+  });
+
+  it('sets a non-duplicated portfolio title and description on a section deep link', async () => {
+    renderApp('/education');
+
+    await waitFor(() => expect(document.title).toBe('Home | Yerbatyr Nursultan'));
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
       'content',
       'Yerbatyr Nursultan — Software Engineering student at KBTU.',
     );
   });
 
-  it('renders a not-found page for an unknown path', () => {
-    render(
-      <MemoryRouter initialEntries={['/missing']}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+  it('renders a not-found section for an unknown path', () => {
+    renderApp('/missing');
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 2, name: 'Page not found' })).toBeVisible();
   });
 
-  it('keys the route-entry surface by pathname during navigation', async () => {
-    const user = userEvent.setup();
-    render(
-      <MemoryRouter initialEntries={['/about']}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
-    const aboutEntry = document.querySelector('[data-route-entry]');
+  it('provides section links with matching targets in primary navigation', () => {
+    renderApp('/');
 
-    expect(aboutEntry).toHaveAttribute('data-route-path', '/about');
-    await user.click(screen.getByRole('link', { name: 'Projects' }));
-    const projectEntry = await screen.findByRole('heading', { level: 1, name: 'Projects' }).then(() => document.querySelector('[data-route-entry]'));
-
-    expect(projectEntry).toHaveAttribute('data-route-path', '/projects');
-    expect(projectEntry).not.toBe(aboutEntry);
+    const navigation = screen.getByRole('navigation', { name: 'Primary navigation' });
+    const projectsLink = within(navigation).getByRole('link', { name: 'Projects' });
+    expect(projectsLink).toHaveAttribute('href', '#projects');
+    expect(document.getElementById('projects')).toBeInTheDocument();
   });
 
   it('disables route movement for reduced motion', () => {
@@ -92,11 +94,7 @@ describe('portfolio route shell', () => {
       removeListener: vi.fn(),
     } as unknown as MediaQueryList;
     vi.stubGlobal('matchMedia', vi.fn(() => media));
-    render(
-      <MemoryRouter initialEntries={['/about']}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp('/about');
 
     expect(document.querySelector('[data-route-entry]')).toHaveAttribute('data-motion', 'reduced');
     const styles = readFileSync(resolve(process.cwd(), 'src/styles.css'), 'utf8');
@@ -104,36 +102,22 @@ describe('portfolio route shell', () => {
     expect(styles).toMatch(/\.route-entry\[data-motion="reduced"\]\s*\{[^}]*animation:\s*none/);
   });
 
-  it('changes the page language and persists the selection', async () => {
+  it('changes the page language and persists the selection on a section deep link', async () => {
     const user = userEvent.setup();
-    localStorage.clear();
-    await i18n.changeLanguage('en');
-    render(
-      <MemoryRouter initialEntries={['/about']}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp('/about');
 
     await user.selectOptions(screen.getByRole('combobox', { name: 'Language' }), 'ru');
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Обо мне' })).toBeVisible();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Обо мне' })).toBeVisible();
     expect(localStorage.getItem('portfolio-language')).toBe('ru');
     await waitFor(() => expect(document.documentElement).toHaveAttribute('lang', 'ru'));
-    await waitFor(() =>
-      expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
-        'content',
-        'Ербатыр Нурсултан — студент направления Software Engineering в KBTU.',
-      ),
-    );
+    expect(document.title).toBe('Главная | Ербатыр Нурсултан');
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain('KBTU');
   });
 
   it('keeps the exact approved footer signature in every locale', async () => {
     const user = userEvent.setup();
-    render(
-      <MemoryRouter initialEntries={['/']}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp('/');
 
     const languageSelect = screen.getByRole('combobox', { name: 'Language' });
     for (const language of ['en', 'ru', 'kk', 'zh-CN']) {
@@ -142,40 +126,13 @@ describe('portfolio route shell', () => {
     }
   });
 
-  it('opens and closes the mobile navigation using its labeled button', async () => {
+  it('moves focus to the skip link first and keeps section links available', async () => {
     const user = userEvent.setup();
-    await i18n.changeLanguage('en');
-    render(
-      <MemoryRouter initialEntries={['/']}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
-
-    const menuButton = screen.getByRole('button', { name: 'Open menu' });
-    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
-    await user.click(menuButton);
-    expect(screen.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
-    await user.click(screen.getByRole('button', { name: 'Close menu' }));
-    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  it('moves focus to the skip link first and navigates through the mobile menu', async () => {
-    const user = userEvent.setup();
-    render(
-      <MemoryRouter initialEntries={['/']}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp('/');
 
     await user.tab();
     expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveFocus();
-    await user.click(screen.getByRole('button', { name: 'Open menu' }));
-
-    const mobileNavigation = document.getElementById('mobile-navigation');
-    expect(mobileNavigation).not.toBeNull();
-    const projectsLink = within(mobileNavigation as HTMLElement).getByRole('link', { name: 'Projects' });
-    await user.click(projectsLink);
-
-    expect(await screen.findByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
+    const navigation = screen.getByRole('navigation', { name: 'Primary navigation' });
+    expect(within(navigation).getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '#projects');
   });
 });

@@ -11,7 +11,7 @@
     "contact": "Контакты"
   },
   "page": {
-    "homeTitle": "Ербатыр Нурсултан",
+    "homeTitle": "Главная",
     "aboutTitle": "Обо мне",
     "educationTitle": "Образование",
     "experienceTitle": "Опыт",
@@ -55,7 +55,7 @@
   "home": {
     "eyebrow": "Разработка ПО · KBTU",
     "role": "Студент направления Software Engineering в KBTU.",
-    "introduction": "Среди моих проектов — приложение для проверки доступности аудиторий, университетский маркетплейс, PostgreSQL API и анализ успеваемости студентов.",
+    "introduction": "Среди моих проектов — приложение для проверки доступности аудиторий и API на PostgreSQL.",
     "location": "Казахстан",
     "terminalPrompt": "yerbatyr@portfolio:~$"
   },
@@ -106,12 +106,6 @@
       },
       "blueGreenApi": {
         "description": "Учебный API-проект с проверками доступности FastAPI и времени базы данных, проверками PostgreSQL, Docker Compose и этапами blue-green-развёртывания в GitLab CI."
-      },
-      "studentPerformance": {
-        "description": "Проект в Jupyter: на наборе данных UCI Student Performance сравниваются регрессионные модели для прогнозирования оценок по математике."
-      },
-      "campusMarketplace": {
-        "description": "Командное приложение для университетской площадки объявлений: Angular-интерфейс и API на Django REST Framework для просмотра и управления объявлениями."
       }
     }
   },
@@ -141,9 +135,9 @@
     "help": "Команды: help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
     "unknown": "Команда не распознана. Введите help, чтобы посмотреть список команд.",
     "whoami": "Ербатыр Нурсултан — студент направления Software Engineering в KBTU.",
-    "about": "Студент направления Software Engineering в KBTU. Преподаю математику и информатику; в проектах работаю с веб-разработкой, API, развёртыванием и анализом данных.",
+    "about": "Студент направления Software Engineering в KBTU. Преподаю математику и информатику, создаю веб-приложения и API.",
     "skills": "Программирование: Python, SQL, Bash, Java",
-    "projects": "Smart Campus Room Availability Checker; PostgreSQL API с blue-green-развёртыванием; Student Performance Prediction; Campus Marketplace",
+    "projects": "Smart Campus Room Availability Checker; PostgreSQL API с blue-green-развёртыванием",
     "education": "Казахско-Британский технический университет (KBTU) — Computer Systems and Software, 2024–2028",
     "contact": "Электронная почта: erbatyrnursultan@gmail.com",
     "football": "Вне разработки я слежу за Liverpool FC.",

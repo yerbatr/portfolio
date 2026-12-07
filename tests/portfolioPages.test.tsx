@@ -1,13 +1,13 @@
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { MemoryRouter } from 'react-router';
 import { AppRoutes } from '../src/App';
 import i18n from '../src/i18n';
 
-function renderRoute(path: string) {
+function renderPortfolio(path = '/') {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <AppRoutes />
@@ -15,45 +15,51 @@ function renderRoute(path: string) {
   );
 }
 
-describe('portfolio page content', () => {
-  afterEach(cleanup);
+describe('portfolio content and interactions', () => {
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+    window.history.replaceState({}, '', '/');
+  });
+
   beforeEach(async () => {
     localStorage.clear();
     await i18n.changeLanguage('en');
   });
 
-  it('shows the provided identity, role, introduction, and home actions', () => {
-    renderRoute('/');
+  it('shows the supplied identity, role, introduction, and one-page actions', () => {
+    renderPortfolio();
 
     expect(screen.getByRole('heading', { level: 1, name: 'Yerbatyr Nursultan' })).toBeVisible();
     expect(screen.getByText('Software Engineering student at KBTU.')).toBeVisible();
-    expect(screen.getByText('Interested in software development, problem-solving, and building things that work.')).toBeVisible();
+    expect(screen.getByText('My projects include a room-availability app and a PostgreSQL API.')).toBeVisible();
     expect(screen.getByText('I make it happen.')).toBeVisible();
-    expect(screen.getByRole('link', { name: 'View projects' })).toHaveAttribute('href', '/projects');
-    expect(screen.getAllByRole('link', { name: 'Contact' }).some((link) => link.getAttribute('href') === '/contact')).toBe(true);
+    expect(screen.getByRole('link', { name: 'View projects' })).toHaveAttribute('href', '#projects');
+    expect(screen.getAllByRole('link', { name: 'Contact' }).some((link) => link.getAttribute('href') === '#contact')).toBe(true);
   });
 
-  it('shows a decorative ASCII terminal illustration without changing the home copy', () => {
-    renderRoute('/');
+  it('keeps the Hero Letter Glitch and excludes Hero ASCII artwork', () => {
+    renderPortfolio();
 
-    const illustration = document.querySelector('[data-ascii-accent="hero"]');
-    expect(illustration).toHaveAttribute('aria-hidden', 'true');
-    expect(illustration?.textContent).toContain('+');
-    expect(screen.getByText('I make it happen.')).toBeVisible();
+    const hero = document.getElementById('home');
+    expect(within(hero as HTMLElement).getByRole('heading', { level: 1, name: 'Yerbatyr Nursultan' })).toBeVisible();
+    expect(hero?.querySelector('[data-letter-glitch]')).toHaveAttribute('aria-hidden', 'true');
+    expect(hero?.querySelector('[data-ascii-accent="hero"]')).not.toBeInTheDocument();
   });
 
-  it('adds a decorative ASCII marker to shared inner-page headings', () => {
-    renderRoute('/about');
+  it('adds a decorative ASCII marker to section headings', () => {
+    renderPortfolio();
 
-    const marker = document.querySelector('[data-ascii-accent="section"]');
+    const about = document.getElementById('about');
+    const marker = about?.querySelector('[data-ascii-accent="section"]');
     expect(marker).toHaveAttribute('aria-hidden', 'true');
     expect(marker?.textContent?.trim().length).toBeGreaterThan(0);
-    expect(screen.getByRole('heading', { level: 1, name: 'About' })).toBeVisible();
+    expect(within(about as HTMLElement).getByRole('heading', { level: 2, name: 'About' })).toBeVisible();
   });
 
   it('keeps reveal content visible when IntersectionObserver is unavailable', () => {
     vi.stubGlobal('IntersectionObserver', undefined);
-    renderRoute('/projects');
+    renderPortfolio();
 
     expect(screen.getByText('Smart Campus Room Availability Checker')).toBeVisible();
     expect(document.querySelector('[data-reveal]')).toHaveAttribute('data-revealed', 'true');
@@ -64,9 +70,11 @@ describe('portfolio page content', () => {
       callback: IntersectionObserverCallback;
       observe: ReturnType<typeof vi.fn>;
       disconnect: ReturnType<typeof vi.fn>;
+      observed: Element[];
     }> = [];
     class TestIntersectionObserver {
-      observe = vi.fn();
+      observed: Element[] = [];
+      observe = vi.fn((element: Element) => this.observed.push(element));
       disconnect = vi.fn();
       unobserve = vi.fn();
       takeRecords = vi.fn(() => []);
@@ -75,19 +83,20 @@ describe('portfolio page content', () => {
       readonly thresholds = [];
 
       constructor(callback: IntersectionObserverCallback) {
-        instances.push({ callback, observe: this.observe, disconnect: this.disconnect });
+        instances.push({ callback, observe: this.observe, disconnect: this.disconnect, observed: this.observed });
       }
     }
     vi.stubGlobal('IntersectionObserver', TestIntersectionObserver);
-    renderRoute('/projects');
-    const firstReveal = document.querySelector('[data-reveal]');
+    renderPortfolio();
+    const firstReveal = document.querySelector('#projects [data-reveal]');
+    const projectObserver = instances.find((instance) => instance.observed.includes(firstReveal as Element));
 
     expect(firstReveal).toHaveAttribute('data-revealed', 'false');
-    expect(instances[0]?.observe).toHaveBeenCalledOnce();
-    act(() => instances[0]?.callback([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver));
+    expect(projectObserver?.observe).toHaveBeenCalledOnce();
+    act(() => projectObserver?.callback([{ isIntersecting: true, target: firstReveal } as IntersectionObserverEntry], {} as IntersectionObserver));
 
     expect(firstReveal).toHaveAttribute('data-revealed', 'true');
-    expect(instances[0]?.disconnect).toHaveBeenCalledOnce();
+    expect(projectObserver?.disconnect).toHaveBeenCalledOnce();
   });
 
   it('shows reveal content immediately when reduced motion is preferred', () => {
@@ -99,10 +108,10 @@ describe('portfolio page content', () => {
       addListener: vi.fn(),
       removeListener: vi.fn(),
     } as unknown as MediaQueryList;
-    const observe = vi.fn();
+    const observed: Element[] = [];
     vi.stubGlobal('matchMedia', vi.fn(() => media));
     class TestIntersectionObserver {
-      observe = observe;
+      observe = vi.fn((element: Element) => observed.push(element));
       disconnect = vi.fn();
       unobserve = vi.fn();
       takeRecords = vi.fn(() => []);
@@ -111,18 +120,16 @@ describe('portfolio page content', () => {
       readonly thresholds = [];
     }
     vi.stubGlobal('IntersectionObserver', TestIntersectionObserver);
-    renderRoute('/projects');
+    renderPortfolio();
 
     expect(document.querySelector('[data-reveal]')).toHaveAttribute('data-revealed', 'true');
-    expect(observe).not.toHaveBeenCalled();
+    expect(observed.some((element) => element.hasAttribute('data-reveal'))).toBe(false);
   });
 
   it('marks project and skill cards for hover, focus, and pressed feedback', () => {
-    renderRoute('/projects');
-    expect(document.querySelector('.interactive-card')).toBeInTheDocument();
-    cleanup();
-    renderRoute('/skills');
-    expect(document.querySelector('.interactive-card')).toBeInTheDocument();
+    renderPortfolio();
+    expect(document.querySelector('#projects .interactive-card')).toBeInTheDocument();
+    expect(document.querySelector('#skills .interactive-card')).toBeInTheDocument();
 
     const styles = readFileSync(resolve(process.cwd(), 'src/styles.css'), 'utf8');
     expect(styles).toContain('.interactive-card:hover');
@@ -131,23 +138,23 @@ describe('portfolio page content', () => {
   });
 
   it('uses the contrast-safe muted text color for the small home eyebrow', () => {
-    renderRoute('/');
+    renderPortfolio();
 
     expect(screen.getByText('Software Engineering · KBTU')).toHaveClass('text-neutral-400');
   });
 
-  it('shows the verified university, major, study period, and previous school', () => {
-    renderRoute('/education');
+  it('shows verified education details without placeholder claims', () => {
+    renderPortfolio();
 
     expect(screen.getByText('Kazakh-British Technical University (KBTU)')).toBeVisible();
     expect(screen.getByText('Computer Systems and Software')).toBeVisible();
     expect(screen.getByText('2024–2028')).toBeVisible();
     expect(screen.getByText('Ziyatker Specialized School-Lyceum, Atyrau')).toBeVisible();
-    expect(screen.getByText(/Completed subjects and future study plans/)).toBeVisible();
+    expect(screen.queryByText(/Completed subjects and future study plans require verification/)).not.toBeInTheDocument();
   });
 
-  it('shows only the two verified work entries', () => {
-    renderRoute('/experience');
+  it('shows only the two supplied work entries', () => {
+    renderPortfolio();
 
     expect(screen.getByText('MIA EDUCATION')).toBeVisible();
     expect(screen.getByText('Mathematics and Informatics Teacher')).toBeVisible();
@@ -158,50 +165,76 @@ describe('portfolio page content', () => {
     expect(screen.queryByText(/Huawei ICT Competition/)).not.toBeInTheDocument();
   });
 
-  it('renders all supplied skill names without proficiency ratings', () => {
-    renderRoute('/skills');
+  it('renders supplied skill names without proficiency ratings', () => {
+    renderPortfolio();
 
+    const skills = document.getElementById('skills') as HTMLElement;
     for (const skill of ['Python', 'SQL', 'Bash', 'Java', 'FastAPI', 'PostgreSQL', 'Docker Compose', 'Ansible', 'Nomad', 'Consul', 'Vault', 'Traefik', 'Nginx', 'Pandas', 'NumPy', 'Scikit-learn', 'GitLab']) {
-      expect(screen.getByText(skill)).toBeVisible();
+      expect(within(skills).getByText(skill)).toBeVisible();
     }
     expect(screen.queryByText(/\d+%/)).not.toBeInTheDocument();
   });
 
-  it('shows only audited project links with safe external-link attributes', () => {
-    renderRoute('/projects');
+  it('links only the two repository-audited projects with safe link attributes', () => {
+    renderPortfolio();
+    const projectSection = document.getElementById('projects') as HTMLElement;
+    const repositoryLinks = within(projectSection).getAllByRole('link', { name: /^View repository:/ });
 
-    expect(screen.getByText('Smart Campus Room Availability Checker')).toBeVisible();
-    expect(screen.getByText(/fictional room schedules/)).toBeVisible();
-    expect(screen.getByText('PostgreSQL API with blue-green deployment')).toBeVisible();
-    expect(screen.queryByText(/Student Performance Prediction/)).not.toBeInTheDocument();
+    expect(repositoryLinks).toHaveLength(2);
+    expect(within(projectSection).getByText('Smart Campus Room Availability Checker')).toBeVisible();
+    expect(within(projectSection).getByText(/fictional room schedules/)).toBeVisible();
+    expect(within(projectSection).getByText('PostgreSQL API with blue-green deployment')).toBeVisible();
+    expect(within(projectSection).queryByText(/Student Performance Prediction|Campus Marketplace/)).not.toBeInTheDocument();
 
-    const roomRepository = screen.getByRole('link', { name: 'View repository: Smart Campus Room Availability Checker' });
-    const apiRepository = screen.getByRole('link', { name: 'View repository: PostgreSQL API with blue-green deployment' });
-    expect(roomRepository).toHaveAttribute('href', 'https://github.com/yerbatr/room-availability-checker');
-    expect(apiRepository).toHaveAttribute('href', 'https://gitlab.com/yerbatr/devops-assignments/-/tree/main/assignment-3');
-    for (const link of [roomRepository, apiRepository]) {
+    expect(repositoryLinks[0]).toHaveAttribute('href', 'https://github.com/yerbatr/room-availability-checker');
+    expect(repositoryLinks[1]).toHaveAttribute('href', 'https://gitlab.com/yerbatr/devops-assignments/-/tree/main/assignment-3');
+    for (const link of repositoryLinks) {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }
   });
 
-  it('keeps unverified achievements out of the public page', () => {
-    renderRoute('/achievements');
+  it('does not expose the held projects in home copy or terminal output', async () => {
+    const user = userEvent.setup();
+    renderPortfolio();
 
-    expect(screen.getByText('No achievement entries are published until details are verified.')).toBeVisible();
+    expect(screen.queryByText(/Campus Marketplace|Student Performance Prediction/)).not.toBeInTheDocument();
+    await user.type(screen.getByRole('textbox', { name: 'Enter a command' }), 'projects{Enter}');
+    const history = screen.getByRole('log', { name: 'Terminal history' });
+    expect(history).toHaveTextContent('Smart Campus Room Availability Checker');
+    expect(history).toHaveTextContent('PostgreSQL API with blue-green deployment');
+    expect(history).not.toHaveTextContent(/Campus Marketplace|Student Performance Prediction/);
+  });
+
+  it('renders local technology icons only when their SVG files exist', () => {
+    renderPortfolio();
+
+    const icons = Array.from(document.querySelectorAll<HTMLImageElement>('.technology-mark'));
+    expect(icons.length).toBeGreaterThan(0);
+    for (const icon of icons) {
+      const source = icon.getAttribute('src');
+      expect(source).toMatch(/^\/tech-icons\/[\w-]+\.svg$/);
+      expect(existsSync(resolve(process.cwd(), 'public', source!.slice(1)))).toBe(true);
+    }
+  });
+
+  it('keeps unverified achievements out of the public page', () => {
+    renderPortfolio();
+
+    expect(screen.getByText('No competition results or awards are listed.')).toBeVisible();
     expect(screen.queryByText(/ICPC|Olympiad|Huawei/)).not.toBeInTheDocument();
   });
 
   it('includes the supplied interests and Liverpool FC in Beyond Coding', () => {
-    renderRoute('/beyond-coding');
+    renderPortfolio();
 
     for (const interest of ['Travel & Exploration', 'Drawing & Creativity', 'Music', 'People & Cultures', 'Liverpool FC']) {
       expect(screen.getByText(interest)).toBeVisible();
     }
   });
 
-  it('shows both supplied email addresses and professional links without a fake form', () => {
-    renderRoute('/contact');
+  it('shows supplied contact methods without a fake form', () => {
+    renderPortfolio();
 
     expect(screen.getByRole('link', { name: 'erbatyrnursultan@gmail.com' })).toHaveAttribute('href', 'mailto:erbatyrnursultan@gmail.com');
     expect(screen.getByText('y_nursultan@kbtu.kz')).toBeVisible();
@@ -213,7 +246,7 @@ describe('portfolio page content', () => {
 
   it('keeps the exact tagline unchanged across locales and out of translation resources', async () => {
     const user = userEvent.setup();
-    renderRoute('/');
+    renderPortfolio();
     const language = screen.getByRole('combobox', { name: 'Language' });
     expect(i18n.exists('home.tagline')).toBe(false);
     expect(i18n.exists('footer.signature')).toBe(false);
@@ -223,16 +256,18 @@ describe('portfolio page content', () => {
       expect(await screen.findByText('I make it happen.', { selector: '.sr-only' })).toBeVisible();
     }
   });
-  it('shows an accessible terminal on the home page', () => {
-    renderRoute('/');
+
+  it('shows an accessible terminal on the home section', () => {
+    renderPortfolio();
 
     expect(screen.getByRole('region', { name: 'Interactive terminal' })).toBeVisible();
     expect(screen.getByRole('textbox', { name: 'Enter a command' })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Run command' })).toBeVisible();
   });
 
-  it('updates the document title when navigating to contact', async () => {
-    renderRoute('/contact');
-    await waitFor(() => expect(document.title).toBe('Contact | Yerbatyr Nursultan'));
+  it('keeps one portfolio page title when entering a section deep link', async () => {
+    renderPortfolio('/contact');
+    await waitFor(() => expect(document.title).toBe('Home | Yerbatyr Nursultan'));
+    expect(document.getElementById('contact')).toBeInTheDocument();
   });
 });

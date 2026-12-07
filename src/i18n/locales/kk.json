@@ -11,7 +11,7 @@
     "contact": "Байланыс"
   },
   "page": {
-    "homeTitle": "Ербатыр Нұрсұлтан",
+    "homeTitle": "Басты бет",
     "aboutTitle": "Мен туралы",
     "educationTitle": "Білім",
     "experienceTitle": "Тәжірибе",
@@ -55,7 +55,7 @@
   "home": {
     "eyebrow": "Бағдарламалық инженерия · KBTU",
     "role": "KBTU Software Engineering студенті.",
-    "introduction": "Жобаларымда аудитория қолжетімділігін тексеретін қосымша, университеттік хабарландыру алаңы, PostgreSQL API және студент үлгерімін талдау бар.",
+    "introduction": "Жобаларыма аудиториялардың қолжетімділігін тексеретін қосымша мен PostgreSQL API кіреді.",
     "location": "Қазақстанда тұрады",
     "terminalPrompt": "yerbatyr@portfolio:~$"
   },
@@ -106,12 +106,6 @@
       },
       "blueGreenApi": {
         "description": "FastAPI негізіндегі оқу API жобасы. Жоба қолжетімділік пен дерекқор уақыты туралы endpoint-терді, PostgreSQL тексерулерін және Docker Compose пен GitLab CI арқылы көк-жасыл орналастыру қадамдарын қамтиды."
-      },
-      "studentPerformance": {
-        "description": "UCI Student Performance деректер жиынын пайдаланып, математика бағаларын болжауға арналған регрессия модельдерін салыстыратын Jupyter жобасы."
-      },
-      "campusMarketplace": {
-        "description": "Университет ішіндегі хабарландыруларды көруге және басқаруға арналған командалық жоба. Интерфейсі Angular, API бөлігі Django REST Framework арқылы жасалған."
       }
     }
   },
@@ -141,9 +135,9 @@
     "help": "Командалар: help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
     "unknown": "Команда табылмады. Қолжетімді командаларды көру үшін help деп жазыңыз.",
     "whoami": "Ербатыр Нұрсұлтан — KBTU Software Engineering студенті.",
-    "about": "KBTU Software Engineering студентімін. Математика мен информатикадан сабақ беремін; жобаларым веб-қосымшалар, API, орналастыру және деректерді талдауға арналған.",
+    "about": "KBTU-да Software Engineering бағыты бойынша білім аламын. Математика мен информатиканы оқытамын, веб-қосымшалар мен API жасаймын.",
     "skills": "Бағдарламалау: Python, SQL, Bash, Java",
-    "projects": "Smart Campus Room Availability Checker; көк-жасыл орналастыруы бар PostgreSQL API; Student Performance Prediction; Campus Marketplace",
+    "projects": "Smart Campus Room Availability Checker; blue-green орналастыруы бар PostgreSQL API",
     "education": "Қазақ-Британ техникалық университеті (KBTU) — Computer Systems and Software, 2024–2028",
     "contact": "Электрондық пошта: erbatyrnursultan@gmail.com",
     "football": "Бағдарламалаудан тыс Liverpool FC клубының жанкүйерімін.",

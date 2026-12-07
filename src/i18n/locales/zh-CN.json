@@ -11,7 +11,7 @@
     "contact": "联系"
   },
   "page": {
-    "homeTitle": "Yerbatyr Nursultan",
+    "homeTitle": "首页",
     "aboutTitle": "关于",
     "educationTitle": "教育",
     "experienceTitle": "经历",
@@ -55,7 +55,7 @@
   "home": {
     "eyebrow": "软件工程 · KBTU",
     "role": "KBTU 软件工程专业学生。",
-    "introduction": "我的项目包括教室可用性查询应用、校园市场、PostgreSQL API 和学生成绩分析。",
+    "introduction": "我的项目包括一个教室可用性查询应用和一个 PostgreSQL API。",
     "location": "位于哈萨克斯坦",
     "terminalPrompt": "yerbatyr@portfolio:~$"
   },
@@ -106,12 +106,6 @@
       },
       "blueGreenApi": {
         "description": "课程 API 项目，包含 FastAPI 健康与数据库时间端点、PostgreSQL 检查、Docker Compose，以及 GitLab CI 中的蓝绿部署步骤。"
-      },
-      "studentPerformance": {
-        "description": "一个 Jupyter 项目，使用 UCI Student Performance 数据集比较用于预测数学成绩的回归模型。"
-      },
-      "campusMarketplace": {
-        "description": "团队开发的校园市场应用，前端使用 Angular，并通过 Django REST API 浏览和管理信息。"
       }
     }
   },
@@ -141,9 +135,9 @@
     "help": "可用命令：help, whoami, about, skills, projects, education, contact, football, ynwa, clear, repositories, sections",
     "unknown": "无法识别该命令。输入 help 查看可用命令。",
     "whoami": "Yerbatyr Nursultan — KBTU 软件工程专业学生。",
-    "about": "我在 KBTU 学习软件工程，教授数学与信息学。项目涉及 Web 开发、API、部署和数据分析。",
+    "about": "我在 KBTU 学习软件工程，教授数学和信息学，并开发 Web 应用和 API。",
     "skills": "编程：Python、SQL、Bash、Java",
-    "projects": "Smart Campus Room Availability Checker；带蓝绿部署的 PostgreSQL API；Student Performance Prediction；Campus Marketplace",
+    "projects": "Smart Campus Room Availability Checker；采用蓝绿部署的 PostgreSQL API",
     "education": "哈萨克斯坦英国技术大学 (KBTU) — Computer Systems and Software，2024–2028",
     "contact": "电子邮箱：erbatyrnursultan@gmail.com",
     "football": "编程之外，我关注 Liverpool FC。",
