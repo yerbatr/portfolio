@@ -1,0 +1,274 @@
+Yerbatyr Nursultan | Personal Developer Portfolio                                                                                           Engineering report
+
+
+
+
+                            Personal Developer Portfolio
+ Engineering report and submission status
+
+ Yerbatyr Nursultan
+
+   Release status                 PRE-DEPLOYMENT - public hosting is not verified
+
+   Target host                    InfinityFree, domain-root deployment into htdocs
+
+   Target URL                     https://yerbatyr.ct.ws (intended target; not verified as live for this snapshot)
+
+   Current Git base               main at 62bc1eb; local changes are uncommitted, so this is not a final release commit
+
+
+
+
+ Executive summary
+ This report summarizes the current local portfolio and the available engineering evidence. The application builds as a static
+ Vite site and targets the root of an InfinityFree domain. The latest build passed, including TypeScript checking. The website
+ is not treated as live: deployment, HTTPS, and post-upload checks are outstanding. The submission package records that
+ limit, along with remaining AI-evidence, licensing, content, and release-identifier gaps.
+
+     Critical pre-upload gate: dist does not include the third-party license notices for the bundled fonts and Letter Glitch
+     component. Include the notices in the public build output and rebuild before uploading.
+
+
+ 1. Project overview and objectives
+ The portfolio presents the owner's profile, education, experience, selected skills and projects, interests, and contact links in a
+ responsive single-page interface. Its objectives are to make relevant information easy to find, support English, Russian,
+ Kazakh, and Simplified Chinese, and demonstrate a maintainable frontend implementation without exposing unnecessary
+ private information.
+
+ The application is client-rendered; it has no application server, database, authentication, or message-sending form. The
+ interactive terminal is simulated and dispatches only predefined commands.
+
+
+ 2. Requirements and user stories
+ The requirements baseline contains 10 functional requirements (FR-01 to FR-10), 9 non-functional requirements (NFR-01 to
+ NFR-09), and 8 user stories with stable Given/When/Then acceptance-criteria IDs. The two-iteration backlog records
+ priorities and current status without inventing sprint dates. Teacher checkpoint approvals or feedback were not found.
+
+   Requirement area                 Current evidence and status
+
+   FR-01/02: sections and           Nine one-page sections; hash tabs, active-section state, progress indicator; owner reports desktop checks passed.
+   navigation
+
+   FR-03/08/09: profile content     Supplied profile, education, experience, interests and audited projects. Completed subjects, plans, extracurricular details
+                                    and verified awards remain missing.
+
+   FR-04: languages                 EN/RU/KK/ZH-CN resources and persistence; owner reports locale switching and glyphs passed locally.
+
+
+
+
+Pre-deployment submission snapshot                                                                                                                      Page 1
+Yerbatyr Nursultan | Personal Developer Portfolio                                                                                               Engineering report
+
+
+
+
+   Requirement area                  Current evidence and status
+
+   FR-05/06/07: terminal, contact,   Simulated allowlist terminal, copy-email interaction, two audited project cards and safe external links.
+   projects
+
+   NFR-01/02/03/06/08                Responsive styles, keyboard focus and reduced-motion behavior exist; manual owner/reviewer reports recorded, full
+                                     assistive technology audit absent.
+
+   NFR-04/05/07/09                   Privacy/security controls and maintainable source structure exist; current local build succeeds; public hosting and exact
+                                     release-package review remain pending.
+
+
+
+ 3. Content inventory, privacy, and ethics
+ The content inventory covers English, Russian, and Kazakh as required, and records the additional Simplified Chinese
+ resources. Portfolio facts are owner-supplied or repository-audited. Two projects are shown: the Smart Campus Room
+ Availability Checker and a PostgreSQL API coursework project. The room checker uses fictional schedules; the API is not
+ claimed as successfully deployed or as having a successful pipeline run.
+
+ The public interface intentionally includes the owner's name, education/employer details, two email addresses, and
+ professional profile URLs. It omits GPA, phone, home address, student identifiers, private coursework PDFs, and unverified
+ achievements. The owner should reconfirm that the displayed contact and profile information is suitable for public release.
+ No third-party personal photos are listed.
+
+ A current scan found no .env/private-key files or common key/token patterns outside dependencies and build output. This
+ scoped pattern scan is not a guarantee against every secret. The tracked repository audit contains internal notes about held
+ repositories and a security concern; it is not copied into the deployed dist, but the public source repository exposes tracked
+ files and should be reviewed before further source publication.
+
+
+ 4. Sitemap, wireframes, architecture, and design
+ The sitemap is a single scrolling page: Home, About, Education, Experience, Skills, Projects, Achievements, Beyond Coding,
+ and Contact. Low-fidelity desktop and mobile wireframes document the header, language selector, sticky tabs, hero, content
+ sections, and footer. Editable PlantUML files provide use-case, component, and language-selection sequence diagrams.
+
+ The application uses React 19, TypeScript 7, Vite 8, Tailwind CSS 4, React Router, i18next, and Lucide React. src/main.tsx
+ mounts the app; App.tsx configures BrowserRouter; SiteLayout supplies shared header/navigation/footer; PortfolioPage
+ composes the nine sections. Portfolio facts are centralized in src/data/portfolio.ts and language-independent taglines in
+ src/data/siteCopy.ts. Locale selection persists a locale code in localStorage. Vite creates static output in dist;
+ public/.htaccess preserves existing files/directories and falls back to index.html at the domain root.
+
+ Key trade-offs: a one-page narrative uses shareable hash anchors but depends on correct scroll/hash synchronization; static
+ hosting avoids a backend but requires server fallback behavior; locale JSON keeps text separate but key parity cannot prove
+ translation quality; and a simulated command allowlist provides a terminal interaction without operating-system access.
+
+
+ 5. AI-assisted development process
+ Preserved logs identify Codex, and GPT-6 where visible. Prompts specify source documents, stack, factuality constraints,
+ language support, privacy, tests, and limits on deployment or Git actions. The interaction register has six historical records
+ with prompt text and implementation/result summaries, linked to source and test evidence. It does not contain complete
+ assistant-response transcripts. The original AI suggestion later corrected to one-page navigation is unavailable. T7 remains
+ incomplete; see the separate AI evidence PDF for the exact record and gaps.
+
+
+
+
+Pre-deployment submission snapshot                                                                                                                         Page 2
+Yerbatyr Nursultan | Personal Developer Portfolio                                                                                            Engineering report
+
+
+
+
+ 6. Implementation, responsive design, and localization
+ The one-page composition includes sticky tab navigation, URL hash synchronization, an active-section indicator, a
+ scroll-progress bar, a reduced-motion-aware Letter Glitch hero background, ambient ASCII behind post-hero sections,
+ project cards, a simulated terminal, copy-email feedback, and responsive layouts. Local font subsets and technology SVGs
+ are bundled; runtime CDN dependencies are not used.
+
+ The four locales share matching resource structures. The owner reports correct local rendering for English, Russian,
+ Kazakh-specific Cyrillic, and Simplified Chinese, with language persistence after refresh. Independent review was reported
+ as an overall pass, but no locale-specific reviewer observations were supplied. Deployed glyph rendering has not been
+ verified.
+
+
+ 7. Testing and traceability
+   Check                          Observed result and evidence limit
+
+   npm run build                  Passed in this preparation; TypeScript check passed, Vite 8.4.1 transformed 2,348 modules and emitted dist.
+
+   Automated suite                Latest recorded full run: 72/72 tests passed across 10 files in the prior implementation stage; not rerun for this package.
+
+   Hosting-rule test              One targeted static-hosting test passed in the pre-deployment audit; no live Apache test.
+
+   npm audit                      Full audit found 0 vulnerabilities in the pre-deployment audit.
+
+   Owner testing                  OWN-01 to OWN-07 recorded Pass, including desktop/mobile, locales, hash behavior, terminal, links, focus and
+                                  reduced-motion checks. Screenshots were supplied in conversation and are not claimed as files in this package.
+
+   Independent review             REV-01 to REV-05 are Pass based on Garifolla Mukhammed's overall 'all passes' message; detailed per-test notes,
+                                  device/viewport, and assistive technology were not supplied.
+
+   Hosted testing                 OWN-08 and REV-06 are BLOCKED / NOT DONE because deployment has not happened.
+
+
+ The traceability matrix maps FR/NFR requirements, stories, acceptance criteria, automated checks, and manual test IDs.
+ The command experience is not listed in the terminal allowlist; it returns 'Command not recognized' and is not an
+ assignment-required command. No build, test, or deployment result is inferred from the UI screenshots.
+
+
+ 8. Deployment configuration and exact owner checklist
+ The Vite build is configured for a domain-root site: no subdirectory base override is set, so assets resolve from /. The build
+ output contains index.html, assets/, tech-icons/, and .htaccess. Hash fragments are client-side and are not sent to Apache;
+ legacy clean paths rely on the fallback rule. InfinityFree documents htdocs as the website root and supports
+ .htaccess/mod_rewrite. These platform facts do not prove this site's live behavior.
+
+  • Resolve the release-notice blocker: include the full React Bits component notice and both OFL font notices in public
+    output, then rebuild and verify they appear in dist.
+
+  • Open the hosting File Manager for the intended domain and enter its htdocs directory. Do not share credentials with
+    anyone.
+
+  • Upload the contents of dist directly into htdocs, including the hidden .htaccess file; do not create htdocs/dist. Preserve the
+    assets/ and tech-icons/ folder structure.
+
+  • Visit the intended HTTPS root URL after upload. Test all nine hashes directly and after refresh, all four languages,
+    fonts/icons, terminal, contact links, and mobile layout.
+
+  • Capture actual hosted screenshots and record date/browser/results. Only then change Demo.txt from pending, record the
+    launch date and release identifier, and update the reflection.
+
+
+
+
+Pre-deployment submission snapshot                                                                                                                       Page 3
+Yerbatyr Nursultan | Personal Developer Portfolio                                                                                         Engineering report
+
+
+
+
+ 9. T1-T8 completion snapshot
+   Task                            Status                        Remaining evidence/action
+
+   T1 Requirements and Agile       Documented; teacher           Do not invent checkpoint approvals or historical iteration dates.
+   plan                            checkpoints unavailable
+
+   T2 Content, privacy and         Documented; owner             Confirm public details and keep unsupported claims omitted.
+   ethics                          permissions/reconfirmation
+                                   pending
+
+   T3 Design and UML               Editable design and           Diagram render verification is not recorded.
+                                   PlantUML sources present
+
+   T4 AI-assisted implementation   Implemented; evidence         Exact initial prompt and first usable AI output are not preserved as a complete artifact.
+                                   incomplete
+
+   T5 Multilingual/accessibility   Implemented with owner        Native-language/deployed review and detailed assistive-technology evidence remain
+                                   checks; partial               missing.
+
+   T6 Testing/security/quality     Automated and reported        Public HTTPS checks and detailed reviewer observations remain outstanding.
+                                   manual results; hosted part
+                                   blocked
+
+   T7 AI workflow/review           PARTIAL                       Six interaction records are summary-level; corrected recommendation source and
+                                                                 complete AI responses remain missing.
+
+   T8                              NOT DONE                      Deploy, verify HTTPS, capture launch evidence, create final release ID, and update
+   Deployment/launch/reflection                                  reflection after launch.
+
+
+
+ 10. Submission files and limitations
+ The package contains the required report, source README/archive, AI evidence PDF, and demo file. The AI evidence PDF
+ is candidly incomplete for the assignment's requirement for complete responses; it includes preserved prompts and
+ summaries only. The demo lists the intended URL as pending verification. No hosting credential is included. The source
+ archive is an uncommitted local snapshot and has no final Git release ID.
+
+
+
+
+Pre-deployment submission snapshot                                                                                                                    Page 4
+Yerbatyr Nursultan | Personal Developer Portfolio                                                                 Engineering report
+
+
+
+
+ Pre-launch reflection (word count shown below; update after
+ launch)
+ The portfolio began with an approved brief for a dark, multilingual developer portfolio. The first preserved implementation
+ prompt set the React, Vite, TypeScript, BrowserRouter, four-locale and Apache-hosting direction. Later requests changed
+ the shape of the work: the initial section-route composition became one scrolling page with hash navigation; the Hero ASCII
+ illustration was removed; the terminal remained simulated; project cards were limited to two repositories after inspection.
+ Those decisions kept the public claims close to evidence rather than adding features or achievements for appearance. The
+ implementation now has nine sections, a sticky navigation bar, a scroll-progress indicator, four language resources, an
+ allowlisted terminal, local technology icons and fonts, contact links and a copy-email action. Data is kept apart from page
+ components. The language preference is stored as a locale code, not contact data. The production build completed during
+ this preparation, including TypeScript checking. Earlier recorded results include 72 passing automated tests, a passing
+ typecheck and build, and an npm audit with no reported vulnerabilities. The owner reports local desktop and mobile checks,
+ language switching, navigation, terminal behavior, contact links and accessibility spot checks. An independent reviewer
+ reported an overall pass, but did not provide detailed per-test notes. Several parts are still unfinished. The site has not been
+ deployed or verified on its public host in the current project records. Therefore HTTPS, direct-refresh behavior on the host,
+ deployed assets and locale rendering are not confirmed. The generated dist folder includes the app, fonts, icons and
+ .htaccess, but not the bundled third-party license notices. These notices should be made part of the release output before
+ upload. The current working tree also contains uncommitted changes, so the base commit is not a final release identifier. The
+ AI evidence contains six prompt records and implementation summaries, but not the complete assistant responses required
+ by the assignment; the original suggestion later corrected to one-page navigation is also unavailable. Some required
+ personal details, including completed subjects, future plans, extracurricular activities and achievements, remain absent
+ because no verified source was supplied. For the next step, I would include the font and component license notices in the
+ build output, rebuild, then upload the contents of dist to the domain's htdocs directory with .htaccess intact. I would test the
+ HTTPS root, each section hash after refresh, all four languages, links and phone layout, and preserve the actual results and
+ screenshots. I would then record a final release commit or archive identifier and update this reflection with what happened
+ during launch. The project is useful as an engineering portfolio now, but its launch evidence and several assignment records
+ remain open.
+ Word count: 429. This is a pre-launch reflection; it does not claim launch evidence.
+
+
+
+
+Pre-deployment submission snapshot                                                                                           Page 5
+

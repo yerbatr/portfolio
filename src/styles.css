@@ -156,8 +156,11 @@
 }
 
 .technology-chip { display: inline-flex; align-items: center; gap: 0.45rem; }
-.technology-mark { width: 0.9rem; height: 0.9rem; flex: none; opacity: 0.62; filter: grayscale(1); transition: filter 160ms ease, opacity 160ms ease; }
-.technology-chip:hover .technology-mark { opacity: 0.92; filter: none; }
+.technology-mark { width: 0.9rem; height: 0.9rem; flex: none; opacity: 0.72; filter: brightness(0) invert(1); transition: filter 160ms ease, opacity 160ms ease; }
+.technology-chip:hover .technology-mark,
+.technology-chip:focus-within .technology-mark,
+a:hover .technology-mark,
+a:focus-visible .technology-mark { opacity: 0.96; filter: none; }
 
 .skills-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
 .skills-grid > [data-reveal] { flex: 0 0 100%; max-width: 100%; height: 100%; }
@@ -379,6 +382,7 @@ body {
   .terminal-command-echo,
   .terminal-ready-indicator,
   .interactive-card::before,
+  .technology-mark,
   .project-link svg {
     animation: none;
     transition: none;

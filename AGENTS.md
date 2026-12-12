@@ -211,21 +211,41 @@ Maintain:
 
 Do not use Mermaid for UML diagrams.
 
-## Git workflow
+## Git commit workflow
 
-Use meaningful commit messages.
+Create regular, meaningful Git commits throughout development.
+
+Identity:
+- Author name: Yerbatyr Nursultan
+- Use the Git email configured in the repository.
+- Never change Git identity without permission.
+
+Commit rules:
+1. Commit after each logically completed feature or development milestone.
+2. Do not wait until the entire project is finished.
+3. Run relevant tests before committing.
+4. Review git diff before every commit.
+5. Never commit broken or unfinished work unless explicitly requested.
+6. Never commit secrets, credentials, generated temporary files, or personal documents.
+7. Use clear conventional commit messages.
 
 Examples:
+- feat: add responsive home page
+- feat: implement interactive terminal
+- feat: add multilingual project cards
+- feat: add Liverpool football Easter eggs
+- fix: preserve static tagline across locales
+- test: add language switching tests
+- docs: add PlantUML diagrams
+- chore: prepare InfinityFree deployment
 
-- `feat: initialize portfolio project`
-- `feat: add multilingual navigation`
-- `feat: implement interactive terminal`
-- `feat: add projects page`
-- `fix: correct mobile navigation`
-- `test: add localization tests`
-- `docs: add PlantUML architecture diagrams`
+After each commit:
+- Report the commit hash.
+- Summarize the changes.
+- Report test results.
 
-Do not commit generated files, credentials, or unrelated changes.
+Do not fabricate commits, backdate commits, or rewrite commit history to simulate activity.
+Never push to a remote repository without explicit approval.
 
 ## Deployment
 
@@ -259,6 +279,22 @@ At the end of each stage, report:
 - Next steps.
 
 Do not skip stages or silently ignore assignment requirements.
+
+
+## Public-facing project presentation
+
+The public GitHub repository must look like a professional personal portfolio project.
+
+Rules:
+- Do not mention TSIS, university assignments, coursework, grading, or academic assessment in the public README.
+- Do not describe the website as a university assignment.
+- Do not include assignment numbers, teacher instructions, grading criteria, or submission details in public-facing documentation.
+- Present the project as an independently developed personal portfolio.
+- Keep README focused on the product: overview, features, technology stack, project structure, local setup, and deployment.
+- Keep assignment-specific evidence, reflections, rubrics, and AI interaction records in the separate documentation required for submission.
+- Do not remove or omit documents that are explicitly required by the assignment.
+- Before publishing, review README, repository description, commit messages, and public documentation for accidental academic references.
+
 
 ## Stage 2 implementation notes
 

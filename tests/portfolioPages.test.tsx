@@ -1,7 +1,7 @@
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { MemoryRouter } from 'react-router';
 import { AppRoutes } from '../src/App';
@@ -216,6 +216,37 @@ describe('portfolio content and interactions', () => {
       expect(source).toMatch(/^\/tech-icons\/[\w-]+\.svg$/);
       expect(existsSync(resolve(process.cwd(), 'public', source!.slice(1)))).toBe(true);
     }
+  });
+
+  it('keeps dark-surface contrast high for technology SVG marks at rest and on hover', () => {
+    const relativeLuminance = (hex: string) => {
+      const clean = hex.replace('#', '');
+      const [r, g, b] = [0, 2, 4].map((offset) => {
+        const channel = Number.parseInt(clean.slice(offset, offset + 2), 16) / 255;
+        return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrastRatio = (foreground: string, background: string) => {
+      const l1 = relativeLuminance(foreground);
+      const l2 = relativeLuminance(background);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+
+    const iconsDirectory = resolve(process.cwd(), 'public', 'tech-icons');
+    const svgFiles = readdirSync(iconsDirectory).filter((file) => file.endsWith('.svg'));
+    expect(svgFiles.length).toBeGreaterThan(0);
+
+    for (const file of svgFiles) {
+      const markup = readFileSync(resolve(iconsDirectory, file), 'utf8');
+      const fill = markup.match(/fill="(#[0-9a-fA-F]{6})"/)?.[1];
+      expect(fill, `${file} must specify an explicit 6-digit hex fill`).toBeDefined();
+      expect(contrastRatio(fill!, '#171717'), `${file} (${fill}) contrast on #171717`).toBeGreaterThanOrEqual(4.5);
+    }
+
+    const styles = readFileSync(resolve(process.cwd(), 'src/styles.css'), 'utf8');
+    expect(styles).toMatch(/\.technology-mark\s*\{[^}]*brightness\(0\)\s+invert\(1\)/);
+    expect(styles).toMatch(/a:hover\s+\.technology-mark/);
   });
 
   it('keeps unverified achievements out of the public page', () => {
